@@ -11,6 +11,6 @@
 
 .gradle/
 out/
-build/bin/
-
+build/
 bin/
+.idea/

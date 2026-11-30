@@ -1,4 +1,4 @@
-package Reeveew.exception;
+package reeveew.exception;
 
 public class CredenciaisInvalidas extends RuntimeException {
     public CredenciaisInvalidas(String message) {

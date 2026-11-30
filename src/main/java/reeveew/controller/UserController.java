@@ -1,4 +1,4 @@
-package Reeveew.controller;
+package reeveew.controller;
 
 public class UserController {
 }

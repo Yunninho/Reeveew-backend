@@ -1,4 +1,4 @@
-package Reeveew.model;
+package reeveew.model;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,7 +11,7 @@ public class Pokemon {
     private String tamanho;
     private String peso;
     private List<Type> tipagem;
-    private List<Review> reviews;
+    private transient List<Review> reviews;
 
     public Pokemon(String nome, int id, String descricao, String tamanho, String peso, List<Type> tipagem) {
         this.nome = nome;
@@ -56,5 +56,10 @@ public class Pokemon {
     public String getTamanho() { return tamanho; }
     public String getPeso() { return peso; }
     public List<Type> getTipagem() { return tipagem; }
-    public List<Review> getReviews() { return reviews; }
+    public List<Review> getReviews() {
+        if (reviews == null) {
+            reviews = new ArrayList<>();
+        }
+        return reviews;
+    }
 }

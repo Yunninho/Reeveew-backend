@@ -1,4 +1,4 @@
-package Reeveew.service;
+package reeveew.service;
 
 public class PokemonService {
 }

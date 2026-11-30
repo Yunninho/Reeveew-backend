@@ -1,4 +1,4 @@
-package Reeveew.exception;
+package reeveew.exception;
 
 public class ReviewDuplicada extends RuntimeException {
     public ReviewDuplicada(String message) {

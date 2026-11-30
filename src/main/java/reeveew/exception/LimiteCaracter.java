@@ -1,4 +1,4 @@
-package Reeveew.exception;
+package reeveew.exception;
 
 public class LimiteCaracter extends RuntimeException {
     public LimiteCaracter(String message) {

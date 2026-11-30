@@ -1,4 +1,4 @@
-package Reeveew.model;
+package reeveew.model;
 
 import java.time.LocalDateTime;
 

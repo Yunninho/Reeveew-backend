@@ -1,5 +1,4 @@
 plugins {
-    // Plugin "application": compila, empacota e permite executar com ./gradlew run
     id 'application'
 }
 
@@ -12,34 +11,31 @@ dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter'
 
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    implementation 'com.google.code.gson:gson:2.10.1'
 }
 
 test {
     useJUnitPlatform()
 }
 java {
-    sourceCompatibility = JavaVersion.VERSION_25
-    targetCompatibility = JavaVersion.VERSION_25
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
 }
 
 application {
-    // Classe que contém o método main (pacote padrão)
-    mainClass = 'Main'
-    // Garante acentos e símbolos corretos no terminal (inclusive no Windows)
+    mainClass = 'reeveew.Main' // Adicione o 'reeveew.' aqui
     applicationDefaultJvmArgs = ['-Dfile.encoding=UTF-8', '-Dstdout.encoding=UTF-8']
 }
 
-// Liga o teclado ao programa no ./gradlew run (sem isso o Scanner não recebe entrada)
 run {
     standardInput = System.in
 }
 
-// Acentos e símbolos (♥, █, ╭) corretos na compilação
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
 
-// Configuração da documentação gerada por ./gradlew javadoc
 javadoc {
     options.encoding = 'UTF-8'
     options.charSet = 'UTF-8'

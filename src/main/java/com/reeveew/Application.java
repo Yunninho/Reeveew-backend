@@ -1,13 +1,13 @@
-package com.reeveew.reeveew_api;
+package com.reeveew;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class ReeveewApiApplication {
+public class Application {
 
 	public static void main(String[] args) {
-		SpringApplication.run(ReeveewApiApplication.class, args);
+		SpringApplication.run(Application.class, args);
 	}
 
 }

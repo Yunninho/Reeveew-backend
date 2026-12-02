@@ -1,10 +1,10 @@
-package com.reeveew.reeveew_api;
+package com.reeveew;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class ReeveewApiApplicationTests {
+class ApplicationTests {
 
 	@Test
 	void contextLoads() {

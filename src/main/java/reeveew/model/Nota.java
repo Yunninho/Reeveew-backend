@@ -1,4 +1,4 @@
-package Reeveew.model;
+package reeveew.model;
 
 public enum Nota {
     PESSIMO(1), RUIM(2), OK(3), BOM(4), EXCELENTE(5);

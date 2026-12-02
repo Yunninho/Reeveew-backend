@@ -1,4 +1,4 @@
-package Reeveew.model;
+package reeveew.model;
 import java.util.Objects;
 
 // vibecode usuario pq a laura já pegou a issue.

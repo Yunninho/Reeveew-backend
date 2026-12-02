@@ -1,4 +1,4 @@
-package Reeveew.model;
+package reeveew.model;
 
 public enum Type {
     NORMAL(1), PLANTA(2), AGUA(3), FOGO(4), TERRESTRE(5), LUTADOR(6),

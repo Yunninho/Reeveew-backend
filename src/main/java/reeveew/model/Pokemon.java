@@ -27,11 +27,11 @@ public class Pokemon {
     }
 
     public void adicionarReview(Review review) {
-        reviews.add(review);
+        getReviews().add(review);
     }
 
     public void removerReview(Review review) {
-        reviews.remove(review);
+        getReviews().remove(review);
     }
 
     public double calcularMediaNotas() {
@@ -46,7 +46,7 @@ public class Pokemon {
     }
 
     public int getTotalReviews() {
-        return reviews.size();
+        return getReviews().size();
     }
 
     public boolean possuiTipo(Type tipo) {

@@ -1,7 +1,6 @@
 package reeveew.repository;
 
 import reeveew.model.Comentario;
-import reeveew.model.Review;
 import reeveew.model.Usuario;
 import reeveew.persistence.JsonStorage;
 

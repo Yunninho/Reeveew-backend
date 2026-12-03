@@ -1,8 +1,9 @@
 package reeveew.persistence;
 
+import reeveew.exception.FalhaLoad;
+
 import java.io.IOException;
 import java.io.Reader;
-import java.io.UncheckedIOException;
 import java.io.Writer;
 import java.lang.reflect.Type;
 import java.nio.file.Files;
@@ -33,10 +34,10 @@ public final class JsonStorage {
             .registerTypeAdapter(LocalDateTime.class, (JsonSerializer<LocalDateTime>)
                     (src, type, ctx) -> new JsonPrimitive(src.toString()))
             .registerTypeAdapter(LocalDateTime.class, (JsonDeserializer<LocalDateTime>)
-                    (json, type, ctx) -> LocalDateTime.parse(json.getAsString()))
+                    (json, type, ctx) -> json.isJsonNull() ? null : LocalDateTime.parse(json.getAsString()))
             .create();
 
-    private JsonStorage() {} 
+    private JsonStorage() {}
 
     public static <T> List<T> loadList(Path path, Type listType) {
         if (!Files.exists(path)) return new ArrayList<>();
@@ -44,22 +45,23 @@ public final class JsonStorage {
             List<T> data = GSON.fromJson(r, listType);
             return data != null ? data : new ArrayList<>();
         } catch (IOException e) {
-            throw new UncheckedIOException("Erro ao carregar " + path, e);
+            throw new FalhaLoad("Erro ao carregar " + path, e);
         }
     }
 
     public static void save(Path path, Object data) {
         try {
-            Files.createDirectories(path.getParent()); 
+            Path parent = path.getParent();
+            if (parent != null) Files.createDirectories(parent); 
             try (Writer w = Files.newBufferedWriter(path)) {
                 GSON.toJson(data, w);
             }
         } catch (IOException e) {
-            throw new UncheckedIOException("Erro ao salvar " + path, e);
+            throw new FalhaLoad("Erro ao salvar " + path, e);
         }
     }
 
-    public static Type listOf(Class<?> clazz) {
+    public static <T> Type listOf(Class<T> clazz) {
         return TypeToken.getParameterized(List.class, clazz).getType();
     }
 }

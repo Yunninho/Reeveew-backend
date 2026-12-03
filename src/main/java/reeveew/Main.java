@@ -2,9 +2,11 @@ package reeveew;
 
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Locale;
 
 import reeveew.model.*;
 import reeveew.repository.*;
+import reeveew.service.PokeApiService;
 import reeveew.service.PokemonService;
 import reeveew.service.ReviewService;
 import reeveew.service.UserService;
@@ -14,14 +16,15 @@ public class Main {
 
         System.out.println("TESTES :]");
 
-        // - - - INICIANDO - - - 
+        // - - - INICIANDO - - -
         UserRepository userRepo = new UserRepository();
         PokemonRepository pokemonRepo = new PokemonRepository();
         ReviewRepository reviewRepo = new ReviewRepository(pokemonRepo, userRepo);
         ComentarioRepository comentarioRepo = new ComentarioRepository(reviewRepo, userRepo);
-        
+
+        PokeApiService pokeApi = new PokeApiService();
         UserService userService = new UserService(userRepo, pokemonRepo, reviewRepo);
-        PokemonService pokemonService = new PokemonService(pokemonRepo);
+        PokemonService pokemonService = new PokemonService(pokemonRepo, pokeApi);
         ReviewService reviewService = new ReviewService(reviewRepo, comentarioRepo);
 
         Usuario elise = new Usuario("Elise", "e260299@dac.unicamp.br");
@@ -29,16 +32,15 @@ public class Main {
         userRepo.salvar(elise);
         userRepo.salvar(lucas);
 
-        Pokemon pikachu = new Pokemon("Pikachu", 25, "pikachu", "0.4m", "6kg", 1, List.of(Type.ELETRICO));
-        Pokemon eevee = new Pokemon("Eevee", 133, "eevee", "0.3m", "6.5kg", 1, List.of(Type.NORMAL));
-        Pokemon sprigatito = new Pokemon("Sprigatito", 906, "gatinho", "0.4m", "4.1kg", 9, List.of(Type.PLANTA));
-        
+        Pokemon pikachu = new Pokemon("Pikachu", 25, "pikachu", 4, 6, 1, List.of(Type.ELETRICO));
+        Pokemon eevee = new Pokemon("Eevee", 133, "eevee", 3, 6, 1, List.of(Type.NORMAL));
+        Pokemon sprigatito = new Pokemon("Sprigatito", 906, "gatinho", 4, 4, 9, List.of(Type.PLANTA));
+
         pokemonRepo.salvar(pikachu);
         pokemonRepo.salvar(eevee);
         pokemonRepo.salvar(sprigatito);
 
         // > TESTANDO POKEMON SERVICE
-
         System.out.println("\n > TESTANDO POKEMON SERVICE");
         List<Pokemon> todosPokemons = pokemonRepo.listarTodos();
 
@@ -65,32 +67,30 @@ public class Main {
         }
 
         // > TESTANDO USER SERVICE
-
         System.out.println("\n > TESTANDO USER SERVICE (PERFIL E DREAM TEAM)");
-        
+
         try {
-            userService.mudarNome(elise.getEmail(), "Elise Nakano"); 
+            userService.mudarNome(elise.getEmail(), "Elise Nakano");
             System.out.println("Nome atualizado da Elise: " + elise.getNome());
-            
+
             userService.adicionarPokeDreamTeam(elise.getEmail(), pikachu.getId());
             userService.adicionarPokeDreamTeam(elise.getEmail(), pikachu.getId()); // Testando duplicata (permitido)
             userService.adicionarPokeDreamTeam(elise.getEmail(), sprigatito.getId());
-            
+
             System.out.println("Dream Team da Elise:");
             for (Pokemon p : elise.getDreamTeam()) {
                 System.out.println(" - " + p.getNome());
             }
-            
+
         } catch (Exception e) {
             System.out.println("Erro: " + e.getMessage());
         }
 
         // > TESTANDO REVIEW E COMENTARIO SERVICE
-
         System.out.println("\n > TESTANDO REVIEW SERVICE");
-        
+
         Review review1 = reviewRepo.buscarPorAutorEPokemon(elise.getEmail(), pikachu.getId()).orElse(null);
-        
+
         if (review1 == null) {
             try {
                 review1 = userService.adicionarReview(elise.getEmail(), pikachu.getId(), Nota.BOM, "Gostei");
@@ -101,11 +101,11 @@ public class Main {
         } else {
             System.out.println("Review já existia no banco. Carregada com sucesso.");
         }
-        
+
         if (review1 != null) {
             System.out.println("Review criada por: " + review1.getAutor().getNome());
-            System.out.println("Pokemon: " + review1.getPokemon().getNome()); 
-            
+            System.out.println("Pokemon: " + review1.getPokemon().getNome());
+
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
             System.out.println("Data de Criação: " + review1.getDataCriacao().format(formatter));
 
@@ -129,41 +129,46 @@ public class Main {
         }
 
         // > TESTANDO WISHLIST
-
         System.out.println("\n > TESTANDO WISHLIST");
-        
+
         userService.mudarTituloTreinador(elise.getEmail(), "Mestre Pokémon");
         userService.definirPokemonFavorito(elise.getEmail(), pikachu.getId());
-        System.out.println("Perfil da Elise: Título = " + elise.getTituloTreinador() + " | Pokemon Favorito = " + elise.getPokemonFavoritoId());
+        System.out.println("Perfil da Elise: Título = " + elise.getTituloTreinador()
+                + " | Pokemon Favorito = " + elise.getPokemonFavoritoId());
 
         try {
             Review reviewAspectos = reviewService.criarReviewCompleta(
-                Nota.EXCELENTE, "Incrível", eevee, lucas, 
-                5, 5, 4
+                    Nota.EXCELENTE, "Incrível", eevee, lucas,
+                    5, 5, 4
             );
             System.out.println("Review com aspectos criada por " + reviewAspectos.getAutor().getNome() + ":");
             System.out.println(" - Nota Geral: " + reviewAspectos.getNota());
-            System.out.println(" - Força: " + reviewAspectos.getNotaForca() + " | Design: " + reviewAspectos.getNotaDesign() + " | Competitivo: " + reviewAspectos.getNotaCompetitivo());
+            System.out.println(" - Força: " + reviewAspectos.getNotaForca()
+                    + " | Design: " + reviewAspectos.getNotaDesign()
+                    + " | Competitivo: " + reviewAspectos.getNotaCompetitivo());
         } catch (Exception e) {
             System.out.println("Erro ao criar review com aspectos: " + e.getMessage());
         }
 
         System.out.println("\nMédias de Aspectos do Eevee:");
-        System.out.println(" - Força: " + String.format("%.1f", pokemonService.calcularMediaForca(eevee)));
-        System.out.println(" - Design: " + String.format("%.1f", pokemonService.calcularMediaDesign(eevee)));
-        System.out.println(" - Competitivo: " + String.format("%.1f", pokemonService.calcularMediaCompetitivo(eevee)));
-        
+        System.out.printf(Locale.US, " - Força: %.1f%n", pokemonService.calcularMediaForca(eevee));
+        System.out.printf(Locale.US, " - Design: %.1f%n", pokemonService.calcularMediaDesign(eevee));
+        System.out.printf(Locale.US, " - Competitivo: %.1f%n", pokemonService.calcularMediaCompetitivo(eevee));
 
         System.out.println("\nRanking Top 1 (Melhor Força):");
         List<Pokemon> rankingForca = pokemonService.gerarRankingPorAspecto(pokemonRepo.listarTodos(), "forca", 1);
         for (int i = 0; i < rankingForca.size(); i++) {
-            System.out.println((i+1) + "º - " + rankingForca.get(i).getNome() + " (Força: " + String.format("%.1f", pokemonService.calcularMediaForca(rankingForca.get(i))) + ")");
+            Pokemon p = rankingForca.get(i);
+            System.out.printf(Locale.US, "%dº - %s (Força: %.1f)%n",
+                    (i + 1), p.getNome(), pokemonService.calcularMediaForca(p));
         }
 
         System.out.println("\nRanking Top 2 (Geral):");
         List<Pokemon> ranking = pokemonService.gerarRanking(pokemonRepo.listarTodos(), null, 2);
         for (int i = 0; i < ranking.size(); i++) {
-            System.out.println((i+1) + "º - " + ranking.get(i).getNome() + " (Média: " + String.format("%.2f", ranking.get(i).calcularMediaNotas()) + ")");
+            Pokemon p = ranking.get(i);
+            System.out.printf(Locale.US, "%dº - %s (Média: %.2f)%n",
+                    (i + 1), p.getNome(), p.calcularMediaNotas());
         }
 
         System.out.println("\nFeed Público (Mais recentes):");
@@ -172,9 +177,8 @@ public class Main {
         }
 
         // > TESTANDO PERSISTÊNCIA
-
         System.out.println("\n > REINICIANDO");
-        
+
         UserRepository userRepo2 = new UserRepository();
         PokemonRepository pokemonRepo2 = new PokemonRepository();
         ReviewRepository reviewRepo2 = new ReviewRepository(pokemonRepo2, userRepo2);
@@ -197,7 +201,7 @@ public class Main {
             System.out.println("Review carregada do JSON com sucesso!");
             System.out.println("Nota salva: " + reviewCarregada.getNota());
             System.out.println("Comentário salvo: " + reviewCarregada.getAvaliacao());
-            
+
             imprimirArvoreComentarios(reviewCarregada.getComentarios(), 0);
         }
     }
@@ -206,9 +210,9 @@ public class Main {
         for (Comentario c : comentarios) {
             String espacos = "   ".repeat(nivel);
             String prefixo = " > ";
-            
+
             System.out.println(espacos + prefixo + c.getAutor().getNome() + ": " + c.getTexto());
-            
+
             if (!c.getRespostas().isEmpty()) {
                 imprimirArvoreComentarios(c.getRespostas(), nivel + 1);
             }

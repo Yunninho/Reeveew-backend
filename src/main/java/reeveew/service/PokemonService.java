@@ -13,10 +13,14 @@ import java.util.ArrayList;
 public class PokemonService {
 
     private final PokemonRepository pokemonRepository;
+    private final PokeApiService PokeApi;
 
-    public PokemonService(PokemonRepository pokemonRepository) {
+    public PokemonService(PokemonRepository pokemonRepository, PokeApiService pokeApi) {
         this.pokemonRepository = pokemonRepository;
+        PokeApi = pokeApi;
     }
+
+
 
     // FILTROS
 

@@ -57,5 +57,8 @@ public class PokeApiService {
         }
     }
 
-    public record PokemonDTO(int id, String nome, String spriteUrl) {}
+    // Método auxiliar caso queira montar a URL da imagem do GitHub a partir do ID do response
+    public String getSpriteUrl(Integer id) {
+        return "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/" + id + ".png";
+    }
 }

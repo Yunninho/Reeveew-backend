@@ -3,6 +3,7 @@ package reeveew.frontend;
 import java.util.List;
 
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -15,6 +16,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import reeveew.model.Nota;
 import reeveew.model.Pokemon;
@@ -69,10 +71,22 @@ public class TelaPrincipal {
 
         Label ola = new Label("Olá, " + usuario.getNome() + "!");
 
+        Button perfil = new Button("Meu perfil");
+        perfil.setOnAction(evento -> app.mostrarPerfil(usuario));
+
         Button sair = new Button("Sair");
         sair.setOnAction(evento -> app.mostrarLogin());
 
-        HBox topo = new HBox(20, titulo, ola, sair);
+        ImageView logo = new ImageView(new Image(
+                getClass().getResource("reeveew.png").toExternalForm()));
+        logo.setFitWidth(42);
+        logo.setFitHeight(42);
+        logo.setPreserveRatio(true);
+
+        javafx.scene.layout.Region espaco = new javafx.scene.layout.Region();
+        HBox.setHgrow(espaco, Priority.ALWAYS);
+        HBox topo = new HBox(16, titulo, ola, espaco, perfil, sair, logo);
+        topo.setAlignment(Pos.CENTER_LEFT);
         topo.getStyleClass().add("topo");
         return topo;
     }
@@ -91,7 +105,7 @@ public class TelaPrincipal {
         listaPokemons.getSelectionModel().selectedItemProperty()
                 .addListener((obs, antigo, novo) -> mostrarPokemon(novo));
 
-        campoBusca.setPromptText("Nome do Pokémon");
+        campoBusca.setPromptText("Nome do Pokémon ou ID");
         Button botaoBuscar = new Button("Adicionar");
         botaoBuscar.setOnAction(evento -> buscarNaPokeApi());
 

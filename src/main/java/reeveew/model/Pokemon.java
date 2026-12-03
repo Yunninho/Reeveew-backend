@@ -2,6 +2,7 @@ package reeveew.model;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class Pokemon {
     private String nome;
@@ -57,7 +58,28 @@ public class Pokemon {
         fotos.add(url);
     }
 
-    public String getNome() { return nome; }
+    public String getNome() {
+        if (nome == null || nome.isBlank()) {
+            return nome;
+        }
+
+        String texto = nome.trim().toLowerCase(Locale.ROOT);
+        StringBuilder capitalizado = new StringBuilder(texto.length());
+        boolean iniciarPalavra = true;
+        for (int i = 0; i < texto.length(); i++) {
+            char caractere = texto.charAt(i);
+            if (caractere == '-' || caractere == ' ') {
+                capitalizado.append(caractere);
+                iniciarPalavra = true;
+            } else if (iniciarPalavra) {
+                capitalizado.append(Character.toUpperCase(caractere));
+                iniciarPalavra = false;
+            } else {
+                capitalizado.append(caractere);
+            }
+        }
+        return capitalizado.toString();
+    }
     public int getId() { return id; }
     public List<String> getFotos() { return fotos; }
     public String getDescricao() { return descricao; }

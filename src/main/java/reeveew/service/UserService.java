@@ -98,10 +98,14 @@ public class UserService {
         reviewRepository.atualizar(review);
     }
 
-    public void deletarReview(Review review) {
-        reviewRepository.remover(review);
-        review.getAutor().getReviews().remove(review);
-        userRepository.salvar(review.getAutor());
+    public void deletarReview(Review review, Usuario autor) {
+        if (review == null || autor == null || !review.pertenceAoAutor(autor)) {
+            throw new IllegalArgumentException("Você só pode excluir suas próprias reviews.");
+        }
+        if (!reviewRepository.remover(review)) {
+            throw new IllegalArgumentException("A review não foi encontrada.");
+        }
+        autor.getReviews().remove(review);
     }
 
 

@@ -101,6 +101,13 @@ public class ReviewService {
         return reviewRepository.buscarPorPokemon(pokemonId);
     }
 
+    public List<Review> filtrarPorAutor(String emailAutor) {
+        return reviewRepository.listarTodas().stream()
+                .filter(review -> review.getAutor() != null
+                        && review.getAutor().getEmail().equalsIgnoreCase(emailAutor))
+                .toList();
+    }
+
     public List<Review> filtrarPorMenorNota() {
         List<Review> todas = reviewRepository.listarTodas();
         todas.sort(Comparator.comparingInt(r -> r.getNota().getValor()));

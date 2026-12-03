@@ -6,6 +6,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import reeveew.exception.CredenciaisInvalidas;
 import reeveew.model.Usuario;
@@ -28,6 +30,12 @@ public class TelaLogin {
     public TelaLogin(ReeveewApp app) {
         this.app = app;
 
+        ImageView logo = new ImageView(new Image(
+                getClass().getResource("reeveew.png").toExternalForm()));
+        logo.setFitWidth(300);
+        logo.setFitHeight(300);
+        logo.setPreserveRatio(true);
+
         Label titulo = new Label("Reeveew");
         titulo.getStyleClass().add("titulo");
 
@@ -44,10 +52,14 @@ public class TelaLogin {
 
         Button botaoCriar = new Button("Criar conta");
         botaoCriar.setOnAction(evento -> criarConta());
+        botaoEntrar.setPrefWidth(300);
+        botaoCriar.setPrefWidth(300);
 
         mensagem.getStyleClass().add("erro");
 
-        raiz.getChildren().addAll(titulo, campoEmail, campoSenha, campoNome, botaoEntrar, botaoCriar, mensagem);
+        raiz.getChildren().addAll(
+                logo, titulo, campoEmail, campoSenha, campoNome,
+                botaoEntrar, botaoCriar, mensagem);
         raiz.setAlignment(Pos.CENTER);
     }
 

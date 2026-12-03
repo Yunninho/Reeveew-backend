@@ -61,6 +61,10 @@ public class ReeveewApp extends Application {
         mostrarTela(new TelaPrincipal(this, usuario).getRaiz());
     }
 
+    public void mostrarPerfil(Usuario usuario) {
+        mostrarTela(new TelaPerfil(this, usuario).getRaiz());
+    }
+
     // Troca o conteúdo da janela e aplica o arquivo de estilo (CSS)
     private void mostrarTela(Parent raiz) {
         Scene cena = new Scene(raiz, 1000, 680);

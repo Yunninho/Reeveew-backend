@@ -84,7 +84,16 @@ public class UserService {
         return novaReview;
     }
 
-    public void editarReview(Review review, Nota novaNota, String novaDesc) {
+    public void editarReview(Review review, Usuario autor, Nota novaNota, String novaDesc) {
+        if (review == null || autor == null || !review.pertenceAoAutor(autor)) {
+            throw new IllegalArgumentException("Você só pode editar suas próprias reviews.");
+        }
+        if (novaNota == null) {
+            throw new NotaInvalida("A nota da review não pode ser nula.");
+        }
+        if (novaDesc != null && novaDesc.length() > 500) {
+            throw new LimiteCaractere("O comentário excede o limite de 500 caracteres.");
+        }
         review.editarConteudo(novaNota, novaDesc);
         reviewRepository.atualizar(review);
     }

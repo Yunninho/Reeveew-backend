@@ -14,6 +14,9 @@ import java.net.http.HttpResponse;
 
 public class PokeApiService {
 
+    public record PokemonDTO(int id, String nome, String spriteUrl) {
+    }
+
     private final HttpClient client = HttpClient.newHttpClient();
     private final ObjectMapper mapper = new ObjectMapper();
 

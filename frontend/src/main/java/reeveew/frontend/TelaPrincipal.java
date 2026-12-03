@@ -20,7 +20,7 @@ import reeveew.model.Nota;
 import reeveew.model.Pokemon;
 import reeveew.model.Review;
 import reeveew.model.Usuario;
-import reeveew.service.PokeApiPokemonResponse;
+import reeveew.service.PokeApiService.PokemonDTO;
 
 /**
  * Tela principal, dividida em duas partes:
@@ -44,8 +44,11 @@ public class TelaPrincipal {
     private final ListView<Review> listaReviews = new ListView<>();
     private final ComboBox<Nota> campoNota = new ComboBox<>();
     private final TextArea campoComentario = new TextArea();
+    private final Button botaoPublicar = new Button("Publicar review");
+    private final Button botaoCancelarEdicao = new Button("Cancelar edição");
 
     private Pokemon pokemonSelecionado; // Pokémon clicado na lista
+    private Review reviewEmEdicao;
 
     public TelaPrincipal(ReeveewApp app, Usuario usuario) {
         this.app = app;
@@ -104,8 +107,8 @@ public class TelaPrincipal {
         imagem.setFitWidth(150);
         imagem.setFitHeight(150);
         imagem.setPreserveRatio(true);
-        nomePokemon.getStyleClass().add("titulo");
-        mediaPokemon.getStyleClass().add("estrelas");
+        nomePokemon.getStyleClass().add("Titulo");
+        mediaPokemon.getStyleClass().add("Estrelas");
 
         // Mostra cada review como "★★★★☆  Elise: muito fofo!"
         listaReviews.setCellFactory(lista -> new javafx.scene.control.ListCell<>() {
@@ -128,13 +131,18 @@ public class TelaPrincipal {
         campoComentario.setPrefRowCount(3);
         campoComentario.setWrapText(true);
 
-        Button botaoPublicar = new Button("Publicar review");
         botaoPublicar.setOnAction(evento -> publicarReview());
+        botaoCancelarEdicao.setOnAction(evento -> cancelarEdicao());
+        botaoCancelarEdicao.setVisible(false);
+        botaoCancelarEdicao.setManaged(false);
+        listaReviews.getSelectionModel().selectedItemProperty()
+                .addListener((obs, antiga, selecionada) -> selecionarReview(selecionada));
 
         VBox direita = new VBox(10,
                 new HBox(20, imagem, new VBox(8, nomePokemon, mediaPokemon)),
                 new Label("Reviews"), listaReviews,
-                new Label("Escrever review"), campoNota, campoComentario, botaoPublicar);
+                new Label("Escrever review"), campoNota, campoComentario,
+                new HBox(10, botaoPublicar, botaoCancelarEdicao));
         direita.setPadding(new Insets(16));
         return direita;
     }
@@ -148,6 +156,7 @@ public class TelaPrincipal {
     //Mostra imagem, nome, média e reviews do Pokémon escolhido
     private void mostrarPokemon(Pokemon pokemon) {
         pokemonSelecionado = pokemon;
+        cancelarEdicao();
         if (pokemon == null) {
             return;
         }
@@ -164,7 +173,9 @@ public class TelaPrincipal {
         List<Review> reviews = app.getReviewService().filtrarPorMaiorNota().stream()
                 .filter(r -> r.getPokemon().getId() == pokemon.getId())
                 .toList();
+        listaReviews.getSelectionModel().clearSelection();
         listaReviews.getItems().setAll(reviews);
+        cancelarEdicao();
 
         if (reviews.isEmpty()) {
             mediaPokemon.setText("Sem notas ainda");
@@ -186,17 +197,10 @@ public class TelaPrincipal {
             return;
         }
         try {
-            PokeApiPokemonResponse dto = app.getPokeApiService().buscarPokemon(nome);
+            PokemonDTO dto = app.getPokeApiService().buscarPokemon(nome);
 
-            Pokemon pokemon = new Pokemon(
-                    dto.name(),
-                    dto.id(),
-                    "",
-                    dto.height() == null ? 0 : dto.height(),
-                    dto.weight() == null ? 0 : dto.weight(),
-                    0,
-                    List.of());
-            pokemon.adicionarFoto(app.getPokeApiService().getSpriteUrl(dto.id()));
+            Pokemon pokemon = new Pokemon(dto.nome(), dto.id(), "", 0, 0, 0, List.of());
+            pokemon.adicionarFoto(dto.spriteUrl());
             app.getPokemonRepository().salvar(pokemon);
 
             campoBusca.clear();
@@ -218,19 +222,44 @@ public class TelaPrincipal {
             return;
         }
         try {
-            // Usamos criarReviewCompleta porque ela guarda a nota corretamente.
+            Nota nota = campoNota.getValue();
+            if (reviewEmEdicao != null) {
+                app.getUserService().editarReview(reviewEmEdicao, usuario, nota, comentario);
+            } else {
+                app.getReviewService().criarReviewCompleta(
+                        nota, comentario, pokemonSelecionado, usuario, null, null, null);
+            }
 
-            app.getReviewService().criarReviewCompleta(
-                    campoNota.getValue(), comentario, pokemonSelecionado, usuario, null, null, null);
-
-            campoComentario.clear();
+            cancelarEdicao();
             mostrarPokemon(pokemonSelecionado); // atualiza a lista e a média
         } catch (IllegalArgumentException e) {
-            avisar("Escolha uma nota.");
+            avisar(e.getMessage());
         } catch (RuntimeException e) {
             // ReviewDuplicada (este usuário já avaliou este Pokémon)
             avisar(e.getMessage());
         }
+    }
+
+    private void selecionarReview(Review review) {
+        if (review == null || !review.pertenceAoAutor(usuario)) {
+            return;
+        }
+
+        reviewEmEdicao = review;
+        campoNota.setValue(review.getNota());
+        campoComentario.setText(review.getAvaliacao() == null ? "" : review.getAvaliacao());
+        botaoPublicar.setText("Salvar edição");
+        botaoCancelarEdicao.setVisible(true);
+        botaoCancelarEdicao.setManaged(true);
+    }
+
+    private void cancelarEdicao() {
+        reviewEmEdicao = null;
+        campoNota.setValue(null);
+        campoComentario.clear();
+        botaoPublicar.setText("Publicar review");
+        botaoCancelarEdicao.setVisible(false);
+        botaoCancelarEdicao.setManaged(false);
     }
 
     //Ajudantes

@@ -24,6 +24,7 @@ public class Review {
 
     public Review(Nota nota, String avaliacao, Pokemon pokemon, Usuario autor) {
         this.id = UUID.randomUUID().toString(); 
+        this.nota = nota;
         this.avaliacao = avaliacao;
         this.pokemon = pokemon;
         this.autor = autor;

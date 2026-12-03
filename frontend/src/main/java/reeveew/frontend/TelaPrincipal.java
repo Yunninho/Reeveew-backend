@@ -1,0 +1,245 @@
+package reeveew.frontend;
+
+import java.util.List;
+
+import javafx.geometry.Insets;
+import javafx.scene.Parent;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
+import reeveew.model.Nota;
+import reeveew.model.Pokemon;
+import reeveew.model.Review;
+import reeveew.model.Usuario;
+import reeveew.service.PokeApiService.PokemonDTO;
+
+/**
+ * Tela principal, dividida em duas partes:
+ *  lista de Pokémon e busca na PokéAPI
+ *  dados do Pokémon escolhido, reviews e formulário de nova review
+ */
+public class TelaPrincipal {
+
+    private final ReeveewApp app;
+    private final Usuario usuario;
+    private final BorderPane raiz = new BorderPane();
+
+    // Esquerda
+    private final ListView<Pokemon> listaPokemons = new ListView<>();
+    private final TextField campoBusca = new TextField();
+
+    // Direita
+    private final ImageView imagem = new ImageView();
+    private final Label nomePokemon = new Label("Escolha um Pokémon na lista");
+    private final Label mediaPokemon = new Label();
+    private final ListView<Review> listaReviews = new ListView<>();
+    private final ComboBox<Nota> campoNota = new ComboBox<>();
+    private final TextArea campoComentario = new TextArea();
+
+    private Pokemon pokemonSelecionado; // Pokémon clicado na lista
+
+    public TelaPrincipal(ReeveewApp app, Usuario usuario) {
+        this.app = app;
+        this.usuario = usuario;
+
+        raiz.setTop(criarTopo());
+        raiz.setLeft(criarLadoEsquerdo());
+        raiz.setCenter(criarLadoDireito());
+
+        atualizarListaPokemons();
+    }
+
+    //Tela
+
+    private HBox criarTopo() {
+        Label titulo = new Label("Reeveew");
+        titulo.getStyleClass().add("titulo");
+
+        Label ola = new Label("Olá, " + usuario.getNome() + "!");
+
+        Button sair = new Button("Sair");
+        sair.setOnAction(evento -> app.mostrarLogin());
+
+        HBox topo = new HBox(20, titulo, ola, sair);
+        topo.getStyleClass().add("topo");
+        return topo;
+    }
+
+    private VBox criarLadoEsquerdo() {
+        // Mostra "#25 Pikachu" em cada linha da lista
+        listaPokemons.setCellFactory(lista -> new javafx.scene.control.ListCell<>() {
+            @Override
+            protected void updateItem(Pokemon p, boolean vazio) {
+                super.updateItem(p, vazio);
+                setText(vazio || p == null ? null : "#" + p.getId() + "  " + p.getNome());
+            }
+        });
+
+        // Quando clica em um Pokémon, mostra os dados dele
+        listaPokemons.getSelectionModel().selectedItemProperty()
+                .addListener((obs, antigo, novo) -> mostrarPokemon(novo));
+
+        campoBusca.setPromptText("Nome do Pokémon");
+        Button botaoBuscar = new Button("Adicionar");
+        botaoBuscar.setOnAction(evento -> buscarNaPokeApi());
+
+        VBox esquerda = new VBox(10,
+                new Label("Pokémon"), listaPokemons,
+                new Label("Buscar na PokéAPI:"), campoBusca, botaoBuscar);
+        esquerda.setPadding(new Insets(16));
+        esquerda.setPrefWidth(260);
+        return esquerda;
+    }
+
+    private VBox criarLadoDireito() {
+        imagem.setFitWidth(150);
+        imagem.setFitHeight(150);
+        imagem.setPreserveRatio(true);
+        nomePokemon.getStyleClass().add("titulo");
+        mediaPokemon.getStyleClass().add("estrelas");
+
+        // Mostra cada review como "★★★★☆  Elise: muito fofo!"
+        listaReviews.setCellFactory(lista -> new javafx.scene.control.ListCell<>() {
+            @Override
+            protected void updateItem(Review r, boolean vazio) {
+                super.updateItem(r, vazio);
+                if (vazio || r == null) {
+                    setText(null);
+                } else {
+                    String comentario = r.temComentario() ? ": " + r.getAvaliacao() : "";
+                    setText(estrelas(r.getNota().getValor()) + "  " + r.getAutor().getNome() + comentario);
+                }
+            }
+        });
+        listaReviews.setPlaceholder(new Label("Nenhuma review ainda."));
+
+        campoNota.getItems().addAll(Nota.values()); // PESSIMO, RUIM, OK, BOM, EXCELENTE
+        campoNota.setPromptText("Nota");
+        campoComentario.setPromptText("Comentário (opcional, até 500 caracteres)");
+        campoComentario.setPrefRowCount(3);
+        campoComentario.setWrapText(true);
+
+        Button botaoPublicar = new Button("Publicar review");
+        botaoPublicar.setOnAction(evento -> publicarReview());
+
+        VBox direita = new VBox(10,
+                new HBox(20, imagem, new VBox(8, nomePokemon, mediaPokemon)),
+                new Label("Reviews"), listaReviews,
+                new Label("Escrever review"), campoNota, campoComentario, botaoPublicar);
+        direita.setPadding(new Insets(16));
+        return direita;
+    }
+
+    // Ações
+
+    private void atualizarListaPokemons() {
+        listaPokemons.getItems().setAll(app.getPokemonRepository().listarTodos());
+    }
+
+    //Mostra imagem, nome, média e reviews do Pokémon escolhido
+    private void mostrarPokemon(Pokemon pokemon) {
+        pokemonSelecionado = pokemon;
+        if (pokemon == null) {
+            return;
+        }
+
+        nomePokemon.setText(pokemon.getNome() + "  #" + pokemon.getId());
+
+        if (pokemon.getFotos().isEmpty()) {
+            imagem.setImage(null);
+        } else {
+            imagem.setImage(new Image(pokemon.getFotos().get(0), true)); // true = carrega sem travar a tela
+        }
+
+        // Reviews deste Pokémon, da maior para a menor nota
+        List<Review> reviews = app.getReviewService().filtrarPorMaiorNota().stream()
+                .filter(r -> r.getPokemon().getId() == pokemon.getId())
+                .toList();
+        listaReviews.getItems().setAll(reviews);
+
+        if (reviews.isEmpty()) {
+            mediaPokemon.setText("Sem notas ainda");
+        } else {
+            double soma = 0;
+            for (Review r : reviews) {
+                soma += r.getNota().getValor();
+            }
+            double media = soma / reviews.size();
+            mediaPokemon.setText(estrelas((int) Math.round(media))
+                    + String.format("  %.1f (%d reviews)", media, reviews.size()));
+        }
+    }
+
+    //busca na PokéAPI pelo nome digitado e adiciona o Pokémon na lista
+    private void buscarNaPokeApi() {
+        String nome = campoBusca.getText().trim();
+        if (nome.isEmpty()) {
+            return;
+        }
+        try {
+            PokemonDTO dto = app.getPokeApiService().buscarPokemon(nome);
+
+            // A PokéAPI só devolve id, nome e imagem; o resto fica vazio
+            Pokemon pokemon = new Pokemon(dto.nome(), dto.id(), "", "", "", 0, List.of());
+            pokemon.adicionarFoto(dto.spriteUrl());
+            app.getPokemonRepository().salvar(pokemon);
+
+            campoBusca.clear();
+            atualizarListaPokemons();
+        } catch (Exception e) {
+            avisar("Não encontrei o Pokémon \"" + nome + "\".");
+        }
+    }
+
+    //Cria a review usando o ReviewService
+    private void publicarReview() {
+        if (pokemonSelecionado == null) {
+            avisar("Escolha um Pokémon na lista primeiro.");
+            return;
+        }
+        String comentario = campoComentario.getText();
+        if (comentario.length() > 500) {
+            avisar("O comentário pode ter no máximo 500 caracteres.");
+            return;
+        }
+        try {
+            // Usamos criarReviewCompleta porque ela guarda a nota corretamente.
+
+            app.getReviewService().criarReviewCompleta(
+                    campoNota.getValue(), comentario, pokemonSelecionado, usuario, null, null, null);
+
+            campoComentario.clear();
+            mostrarPokemon(pokemonSelecionado); // atualiza a lista e a média
+        } catch (IllegalArgumentException e) {
+            avisar("Escolha uma nota.");
+        } catch (RuntimeException e) {
+            // ReviewDuplicada (este usuário já avaliou este Pokémon)
+            avisar(e.getMessage());
+        }
+    }
+
+    //Ajudantes
+
+    private String estrelas(int quantidade) {
+        return "★".repeat(quantidade) + "☆".repeat(5 - quantidade);
+    }
+
+    private void avisar(String texto) {
+        Alert alerta = new Alert(Alert.AlertType.WARNING, texto);
+        alerta.setHeaderText(null);
+        alerta.showAndWait();
+    }
+
+    public Parent getRaiz() {
+        return raiz;
+    }
+}

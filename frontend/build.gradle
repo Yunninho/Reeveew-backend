@@ -1,0 +1,55 @@
+// Interface gráfica do Reeveew feita com JavaFX.
+// Rodar (a partir da pasta raiz do repositório):
+//   ./gradlew rodarFrontend
+//
+
+
+plugins {
+    id 'java'
+}
+
+repositories {
+    mavenCentral()
+}
+
+// Verifica qual o SO do usuário
+def javafxVersion = '21.0.5'
+def os = System.getProperty('os.name').toLowerCase()
+def arch = System.getProperty('os.arch').toLowerCase()
+def isArm = arch.contains('aarch64') || arch.contains('arm')
+def javafxPlataforma
+if (os.contains('mac')) {
+    javafxPlataforma = isArm ? 'mac-aarch64' : 'mac'
+} else if (os.contains('win')) {
+    javafxPlataforma = 'win'
+} else {
+    javafxPlataforma = isArm ? 'linux-aarch64' : 'linux'
+}
+
+dependencies {
+    // Todas as classes do backend 
+    implementation project(':')
+
+    ['base', 'graphics', 'controls'].each { modulo ->
+        implementation "org.openjfx:javafx-${modulo}:${javafxVersion}:${javafxPlataforma}"
+    }
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.register('rodarFrontend', JavaExec) {
+    group = 'application'
+    description = 'Abre a interface gráfica (JavaFX) do Reeveew.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'reeveew.frontend.Launcher'
+    jvmArgs = ['-Dfile.encoding=UTF-8', '-Dstdout.encoding=UTF-8']
+    // Roda na  raiz para usar a mesma pasta "data/" (JSONs) do backend
+    workingDir = rootProject.projectDir
+}

@@ -10,15 +10,17 @@ public class Pokemon {
     private String descricao;
     private String tamanho;
     private String peso;
+    private int geracao;
     private List<Type> tipagem;
     private transient List<Review> reviews;
 
-    public Pokemon(String nome, int id, String descricao, String tamanho, String peso, List<Type> tipagem) {
+    public Pokemon(String nome, int id, String descricao, String tamanho, String peso, int geracao, List<Type> tipagem) {
         this.nome = nome;
         this.id = id;
         this.descricao = descricao;
         this.tamanho = tamanho;
         this.peso = peso;
+        this.geracao = geracao;
         this.tipagem = new ArrayList<>(tipagem);
         this.fotos = new ArrayList<>();
         this.reviews = new ArrayList<>();
@@ -33,8 +35,14 @@ public class Pokemon {
     }
 
     public double calcularMediaNotas() {
-        // a nota de cada review entra quando a classe Review for implementada
-        return 0.0;
+        if (getReviews().isEmpty()) {
+            return 0.0;
+        }
+        double soma = 0;
+        for (Review r : getReviews()) {
+            soma += r.getNota().getValor();
+        }
+        return soma / getReviews().size();
     }
 
     public int getTotalReviews() {
@@ -55,6 +63,7 @@ public class Pokemon {
     public String getDescricao() { return descricao; }
     public String getTamanho() { return tamanho; }
     public String getPeso() { return peso; }
+    public int getGeracao() { return geracao; }
     public List<Type> getTipagem() { return tipagem; }
     public List<Review> getReviews() {
         if (reviews == null) {

@@ -25,6 +25,7 @@ public final class JsonStorage {
     public static final Path USERS_FILE    = DATA_DIR.resolve("usuarios.json");
     public static final Path POKEMONS_FILE = DATA_DIR.resolve("pokemons.json");
     public static final Path REVIEWS_FILE  = DATA_DIR.resolve("reviews.json");
+    public static final Path COMENTARIOS_FILE = DATA_DIR.resolve("comentarios.json");
 
     private static final Gson GSON = new GsonBuilder()
             .setPrettyPrinting()

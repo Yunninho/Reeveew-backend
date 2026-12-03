@@ -8,9 +8,15 @@ import java.util.*;
 public class UserRepository {
 
     private final Map<String, Usuario> byEmail = new LinkedHashMap<>();
+    private PokemonRepository pokemonRepository;
 
     public UserRepository() {
         load();
+    }
+
+    public void setPokemonRepository(PokemonRepository pokemonRepository) {
+        this.pokemonRepository = pokemonRepository;
+        religarDreamTeam(); 
     }
 
     private void load() {
@@ -18,6 +24,17 @@ public class UserRepository {
                 JsonStorage.USERS_FILE, JsonStorage.listOf(Usuario.class));
         for (Usuario u : usuarios) {
             byEmail.put(u.getEmail(), u);
+        }
+    }
+
+    private void religarDreamTeam() {
+        if (pokemonRepository == null) return;
+        
+        for (Usuario u : byEmail.values()) {
+            u.getDreamTeam().clear();
+            for (Integer id : u.getDreamTeamIds()) {
+                pokemonRepository.buscarPorId(id).ifPresent(p -> u.getDreamTeam().add(p));
+            }
         }
     }
 

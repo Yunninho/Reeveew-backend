@@ -1,9 +1,11 @@
 package reeveew.repository;
 
 import reeveew.model.Pokemon;
+import reeveew.model.Type;
 import reeveew.persistence.JsonStorage;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class PokemonRepository {
 
@@ -25,10 +27,24 @@ public class PokemonRepository {
         JsonStorage.save(JsonStorage.POKEMONS_FILE, new ArrayList<>(byId.values()));
     }
 
+
     public Pokemon salvar(Pokemon pokemon) {
         byId.put(pokemon.getId(), pokemon);
         persist();
         return pokemon;
+    }
+
+    public void atualizar(Pokemon pokemon) {
+        if (byId.containsKey(pokemon.getId())) {
+            byId.put(pokemon.getId(), pokemon);
+            persist();
+        }
+    }
+
+    public boolean remover(int id) {
+        boolean removed = byId.remove(id) != null;
+        if (removed) persist();
+        return removed;
     }
 
     public Optional<Pokemon> buscarPorId(int id) {
@@ -39,9 +55,11 @@ public class PokemonRepository {
         return new ArrayList<>(byId.values());
     }
 
-    public boolean remover(int id) {
-        boolean removed = byId.remove(id) != null;
-        if (removed) persist();
-        return removed;
+    public List<Pokemon> buscarPorTipo(Type tipo) {
+        return byId.values().stream()
+                .filter(p -> p.possuiTipo(tipo))
+                .collect(Collectors.toList());
     }
+
+
 }

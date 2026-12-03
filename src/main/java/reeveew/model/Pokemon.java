@@ -8,13 +8,13 @@ public class Pokemon {
     private int id;
     private List<String> fotos;
     private String descricao;
-    private String tamanho;
-    private String peso;
+    private int tamanho;
+    private int peso;
     private int geracao;
     private List<Type> tipagem;
     private transient List<Review> reviews;
 
-    public Pokemon(String nome, int id, String descricao, String tamanho, String peso, int geracao, List<Type> tipagem) {
+    public Pokemon(String nome, int id, String descricao, int tamanho, int peso, int geracao, List<Type> tipagem) {
         this.nome = nome;
         this.id = id;
         this.descricao = descricao;
@@ -61,8 +61,8 @@ public class Pokemon {
     public int getId() { return id; }
     public List<String> getFotos() { return fotos; }
     public String getDescricao() { return descricao; }
-    public String getTamanho() { return tamanho; }
-    public String getPeso() { return peso; }
+    public int getTamanho() { return tamanho; }
+    public int getPeso() { return peso; }
     public int getGeracao() { return geracao; }
     public List<Type> getTipagem() { return tipagem; }
     public List<Review> getReviews() {

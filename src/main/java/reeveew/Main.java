@@ -5,6 +5,7 @@ import java.util.List;
 
 import reeveew.model.*;
 import reeveew.repository.*;
+import reeveew.service.PokeApiService;
 import reeveew.service.PokemonService;
 import reeveew.service.ReviewService;
 import reeveew.service.UserService;
@@ -19,9 +20,10 @@ public class Main {
         PokemonRepository pokemonRepo = new PokemonRepository();
         ReviewRepository reviewRepo = new ReviewRepository(pokemonRepo, userRepo);
         ComentarioRepository comentarioRepo = new ComentarioRepository(reviewRepo, userRepo);
-        
+
+        PokeApiService PokeApi = new PokeApiService();
         UserService userService = new UserService(userRepo, pokemonRepo, reviewRepo);
-        PokemonService pokemonService = new PokemonService(pokemonRepo);
+        PokemonService pokemonService = new PokemonService(pokemonRepo,PokeApi);
         ReviewService reviewService = new ReviewService(reviewRepo, comentarioRepo);
 
         Usuario elise = new Usuario("Elise", "e260299@dac.unicamp.br");
@@ -29,9 +31,9 @@ public class Main {
         userRepo.salvar(elise);
         userRepo.salvar(lucas);
 
-        Pokemon pikachu = new Pokemon("Pikachu", 25, "pikachu", "0.4m", "6kg", 1, List.of(Type.ELETRICO));
-        Pokemon eevee = new Pokemon("Eevee", 133, "eevee", "0.3m", "6.5kg", 1, List.of(Type.NORMAL));
-        Pokemon sprigatito = new Pokemon("Sprigatito", 906, "gatinho", "0.4m", "4.1kg", 9, List.of(Type.PLANTA));
+        Pokemon pikachu = new Pokemon("Pikachu", 25, "pikachu", 4, 6, 1, List.of(Type.ELETRICO));
+        Pokemon eevee = new Pokemon("Eevee", 133, "eevee", 3, 6, 1, List.of(Type.NORMAL));
+        Pokemon sprigatito = new Pokemon("Sprigatito", 906, "gatinho", 4, 4, 9, List.of(Type.PLANTA));
         
         pokemonRepo.salvar(pikachu);
         pokemonRepo.salvar(eevee);

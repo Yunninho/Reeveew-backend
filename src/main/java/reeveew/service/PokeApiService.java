@@ -1,6 +1,12 @@
 package reeveew.service;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+
+import reeveew.exception.PokemonInvalido;
+
+import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -11,22 +17,44 @@ public class PokeApiService {
     private final HttpClient client = HttpClient.newHttpClient();
     private final ObjectMapper mapper = new ObjectMapper();
 
-    public PokeApiPokemonResponse buscarPokemon(String nomeOuId) throws Exception {
-        String url = "https://pokeapi.co/api/v2/pokemon/" + nomeOuId.toLowerCase().trim();
+    public PokemonDTO buscarPokemon(String nomeOuId) {
+        if (nomeOuId == null || nomeOuId.isBlank()) {
+            throw new IllegalArgumentException("nomeOuId não pode ser vazio");
+        }
+        String alvo = nomeOuId.toLowerCase().trim().replace(" ", "-");
+        String url = "https://pokeapi.co/api/v2/pokemon/" + alvo;
 
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(url))
                 .GET()
                 .build();
 
-        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-
-        if (response.statusCode() != 200) {
-            throw new RuntimeException("Pokémon não encontrado: " + nomeOuId);
+        HttpResponse<String> response;
+        try {
+            response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new PokemonInvalido("Consulta interrompida para: " + nomeOuId, e);
+        } catch (IOException e) {
+            throw new PokemonInvalido("Falha de rede ao buscar: " + nomeOuId, e);
         }
 
-        // Converte o JSON diretamente para o seu record PokeApiPokemonResponse
-        return mapper.readValue(response.body(), PokeApiPokemonResponse.class);
+        if (response.statusCode() == 404) {
+            throw new PokemonInvalido("Pokémon não encontrado: " + nomeOuId);
+        }
+        if (response.statusCode() != 200) {
+            throw new PokemonInvalido("PokeAPI retornou " + response.statusCode() + " para: " + nomeOuId);
+        }
+
+        try {
+            JsonNode root = mapper.readTree(response.body());
+            int id = root.path("id").asInt();
+            String nome = root.path("name").asText();
+            String spriteUrl = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/" + id + ".png";
+            return new PokemonDTO(id, nome, spriteUrl);
+        } catch (JsonProcessingException e) {
+            throw new PokemonInvalido("Resposta inválida da PokeAPI para: " + nomeOuId, e);
+        }
     }
 
     // Método auxiliar caso queira montar a URL da imagem do GitHub a partir do ID do response

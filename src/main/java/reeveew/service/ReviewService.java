@@ -1,6 +1,7 @@
 package reeveew.service;
 
-import reeveew.exception.LimiteCaracter;
+import reeveew.exception.LimiteCaractere;
+import reeveew.exception.NotaInvalida;
 import reeveew.model.Nota;
 import reeveew.model.Pokemon;
 import reeveew.model.Review;
@@ -28,11 +29,11 @@ public class ReviewService {
     
     public Review criarReview(Nota nota, String avaliacao, Pokemon pokemon, Usuario autor) {
         if (nota == null) {
-            throw new IllegalArgumentException("A nota da review não pode ser nula.");
+            throw new NotaInvalida("A nota da review não pode ser nula.");
         }
 
         if (avaliacao != null && avaliacao.length() > MAX_CARACTERES) {
-            throw new LimiteCaracter("O comentário excede o limite de " + MAX_CARACTERES + " caracteres.");
+            throw new LimiteCaractere("O comentário excede o limite de " + MAX_CARACTERES + " caracteres.");
         }
 
         Review novaReview = new Review(nota, avaliacao, pokemon, autor);
@@ -42,7 +43,7 @@ public class ReviewService {
     public Review criarReviewCompleta(Nota notaGeral, String avaliacao, Pokemon pokemon, Usuario autor, 
                                       Integer notaForca, Integer notaDesign, Integer notaCompetitivo) {
         
-        if (notaGeral == null) throw new IllegalArgumentException("A nota geral é obrigatória.");
+        if (notaGeral == null) throw new NotaInvalida("A nota geral é obrigatória.");
         
         validarNotaAspecto(notaForca, "Força");
         validarNotaAspecto(notaDesign, "Design");
@@ -59,7 +60,7 @@ public class ReviewService {
 
     private void validarNotaAspecto(Integer nota, String aspecto) {
         if (nota != null && (nota < 1 || nota > 5)) {
-            throw new IllegalArgumentException("A nota de " + aspecto + " deve ser entre 1 e 5.");
+            throw new NotaInvalida("A nota de " + aspecto + " deve ser entre 1 e 5.");
         }
     }
 
@@ -68,10 +69,10 @@ public class ReviewService {
 
     public Comentario comentarReview(String texto, Review review, Usuario autor) {
         if (texto == null || texto.trim().isEmpty()) {
-            throw new IllegalArgumentException("O comentário não pode estar vazio.");
+            throw new LimiteCaractere("O comentário não pode estar vazio.");
         }
         if (texto.length() > MAX_CARACTERES) {
-            throw new LimiteCaracter("O comentário excede o limite de " + MAX_CARACTERES + " caracteres.");
+            throw new LimiteCaractere("O comentário excede o limite de " + MAX_CARACTERES + " caracteres.");
         }
 
         Comentario novo = new Comentario(texto, autor, review.getId());
@@ -81,10 +82,10 @@ public class ReviewService {
 
     public Comentario responderComentario(String texto, Comentario comentarioPai, Usuario autor) {
         if (texto == null || texto.trim().isEmpty()) {
-            throw new IllegalArgumentException("A resposta não pode estar vazia.");
+            throw new LimiteCaractere("A resposta não pode estar vazia.");
         }
         if (texto.length() > MAX_CARACTERES) {
-            throw new LimiteCaracter("A resposta excede o limite de " + MAX_CARACTERES + " caracteres.");
+            throw new LimiteCaractere("A resposta excede o limite de " + MAX_CARACTERES + " caracteres.");
         }
 
         Comentario resposta = new Comentario(texto, autor, comentarioPai.getIdReviewPai());

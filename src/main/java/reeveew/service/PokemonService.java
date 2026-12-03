@@ -1,5 +1,6 @@
 package reeveew.service;
 
+import reeveew.exception.PokemonInvalido;
 import reeveew.model.Pokemon;
 import reeveew.model.Review;
 import reeveew.model.Type;
@@ -7,6 +8,7 @@ import reeveew.repository.PokemonRepository;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.ArrayList;
 
 public class PokemonService {
 
@@ -67,30 +69,34 @@ public class PokemonService {
 
     public void validarNovoPokemon(Pokemon pokemon) {
         if (pokemon.getNome() == null || pokemon.getNome().trim().isEmpty()) {
-            throw new IllegalArgumentException("O nome do Pokémon não pode ser vazio.");
+            throw new PokemonInvalido("O nome do Pokémon não pode ser vazio.");
+        }
+ 
+        if (pokemon.getId() <= 0) {
+            throw new PokemonInvalido("O ID do Pokémon deve ser um número positivo.");
         }
 
-        if (pokemon.getId() <= 0) {
-            throw new IllegalArgumentException("O ID do Pokémon deve ser um número positivo.");
+        if (pokemon.getId() > 1025) {
+            throw new PokemonInvalido("O ID do Pokémon deve menor ou igual a 1025.");
         }
 
         if (pokemonRepository.buscarPorId(pokemon.getId()).isPresent()) {
-            throw new IllegalArgumentException("Já existe um Pokémon com o ID " + pokemon.getId() + " na Pokédex.");
+            throw new PokemonInvalido("Já existe um Pokémon com o ID " + pokemon.getId() + " na Pokédex.");
         }
 
         if (pokemon.getTipagem() == null || pokemon.getTipagem().isEmpty()) {
-            throw new IllegalArgumentException("O Pokémon precisa ter pelo menos um tipo definido.");
+            throw new PokemonInvalido("O Pokémon precisa ter pelo menos um tipo definido.");
         }
 
         if (pokemon.getGeracao() <= 0 || pokemon.getGeracao() > 9) {
-            throw new IllegalArgumentException("A geração deve ser um número entre 1 e 9.");
+            throw new PokemonInvalido("A geração deve ser um número entre 1 e 9.");
         }
     }
 
     // RANKING GERAL
 
     public List<Pokemon> gerarRanking(List<Pokemon> todosPokemons, Type categoriaFiltro, int limiteTop) {
-        List<Pokemon> pokemonsFiltrados = todosPokemons;
+        List<Pokemon> pokemonsFiltrados = new ArrayList<>(todosPokemons);
         
         if (categoriaFiltro != null) {
             pokemonsFiltrados = filtrarPorTipo(todosPokemons, categoriaFiltro);
@@ -141,7 +147,8 @@ public class PokemonService {
     // NOVO: WISHLIST - RANKING POR ASPECTO
 
     public List<Pokemon> gerarRankingPorAspecto(List<Pokemon> todosPokemons, String aspecto, int limiteTop) {
-        todosPokemons.sort((p1, p2) -> {
+        List<Pokemon> copia = new ArrayList<>(todosPokemons);
+        copia.sort((p1, p2) -> {
             double m1 = 0, m2 = 0;
             if (aspecto.equalsIgnoreCase("forca")) {
                 m1 = calcularMediaForca(p1); m2 = calcularMediaForca(p2);
@@ -153,9 +160,9 @@ public class PokemonService {
             return Double.compare(m2, m1); // Ordem decrescente
         });
 
-        if (todosPokemons.size() > limiteTop) {
-            return todosPokemons.subList(0, limiteTop);
+        if (copia.size() > limiteTop) {
+            return copia.subList(0, limiteTop);
         }
-        return todosPokemons;
+        return copia;
     }
 }

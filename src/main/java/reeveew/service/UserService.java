@@ -54,7 +54,7 @@ public class UserService {
     public void definirPokemonFavorito(String email, int pokemonId) {
         Usuario user = buscarUsuarioOuFalhar(email);
         pokemonRepository.buscarPorId(pokemonId)
-                .orElseThrow(() -> new PokemonNaoEncontrado("Pokémon favorito não encontrado."));
+                .orElseThrow(() -> new PokemonInvalido("Pokémon favorito não encontrado."));
         
         user.setPokemonFavoritoId(pokemonId);
         userRepository.salvar(user);
@@ -72,7 +72,7 @@ public class UserService {
         
 
         Pokemon pokemon = pokemonRepository.buscarPorId(pokemonId)
-                .orElseThrow(() -> new PokemonNaoEncontrado("Pokémon não encontrado na Pokédex."));
+                .orElseThrow(() -> new PokemonInvalido("Pokémon não encontrado na Pokédex."));
 
         if (reviewRepository.buscarPorAutorEPokemon(emailAutor, pokemonId).isPresent()) {
             throw new ReviewDuplicada("Você já avaliou este Pokémon.");
@@ -100,7 +100,7 @@ public class UserService {
         Usuario user = buscarUsuarioOuFalhar(email);
         
         Pokemon pokemon = pokemonRepository.buscarPorId(pokemonId)
-                .orElseThrow(() -> new PokemonNaoEncontrado("Pokémon não encontrado."));
+                .orElseThrow(() -> new PokemonInvalido("Pokémon não encontrado."));
 
         if (user.getDreamTeam().size() >= MAX_DREAM_TEAM) {
             throw new DreamTeamCheio("O Dream Team já possui o limite de 6 Pokémons.");
@@ -144,7 +144,7 @@ public class UserService {
         int limite = campo.equalsIgnoreCase("nome") ? MAX_CARACTERES_NOME : MAX_CARACTERES_DESC;
         
         if (texto.length() > limite) {
-            throw new LimiteCaracter("O campo " + campo + " excede o limite de " + limite + " caracteres.");
+            throw new LimiteCaractere("O campo " + campo + " excede o limite de " + limite + " caracteres.");
         }
     }
 

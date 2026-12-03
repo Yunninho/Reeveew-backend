@@ -35,8 +35,14 @@ public class Pokemon {
     }
 
     public double calcularMediaNotas() {
-        // a nota de cada review entra quando a classe Review for implementada
-        return 0.0;
+        if (getReviews().isEmpty()) {
+            return 0.0;
+        }
+        double soma = 0;
+        for (Review r : getReviews()) {
+            soma += r.getNota().getValor();
+        }
+        return soma / getReviews().size();
     }
 
     public int getTotalReviews() {

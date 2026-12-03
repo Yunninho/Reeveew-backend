@@ -3,8 +3,6 @@ package reeveew;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
-import reeveew.exception.DreamTeamCheio;
-import reeveew.exception.LimiteCaracter;
 import reeveew.model.*;
 import reeveew.repository.*;
 import reeveew.service.PokemonService;
@@ -26,11 +24,10 @@ public class Main {
         PokemonService pokemonService = new PokemonService(pokemonRepo);
         ReviewService reviewService = new ReviewService(reviewRepo, comentarioRepo);
 
-
         Usuario elise = new Usuario("Elise", "e260299@dac.unicamp.br");
-        Usuario misty = new Usuario("Lucas", "misty@cerulean.com");
+        Usuario lucas = new Usuario("Lucas", "lucas@cerulean.com");
         userRepo.salvar(elise);
-        userRepo.salvar(misty);
+        userRepo.salvar(lucas);
 
         Pokemon pikachu = new Pokemon("Pikachu", 25, "pikachu", "0.4m", "6kg", 1, List.of(Type.ELETRICO));
         Pokemon eevee = new Pokemon("Eevee", 133, "eevee", "0.3m", "6.5kg", 1, List.of(Type.NORMAL));
@@ -39,7 +36,6 @@ public class Main {
         pokemonRepo.salvar(pikachu);
         pokemonRepo.salvar(eevee);
         pokemonRepo.salvar(sprigatito);
-
 
         // > TESTANDO POKEMON SERVICE
 
@@ -89,16 +85,21 @@ public class Main {
             System.out.println("Erro: " + e.getMessage());
         }
 
-
         // > TESTANDO REVIEW E COMENTARIO SERVICE
 
         System.out.println("\n > TESTANDO REVIEW SERVICE");
         
-        Review review1 = null;
-        try {
-            review1 = userService.adicionarReview(elise.getEmail(), pikachu.getId(), Nota.BOM, "Gostei");
-        } catch (Exception e) {
-            System.out.println("Erro: " + e.getMessage());
+        Review review1 = reviewRepo.buscarPorAutorEPokemon(elise.getEmail(), pikachu.getId()).orElse(null);
+        
+        if (review1 == null) {
+            try {
+                review1 = userService.adicionarReview(elise.getEmail(), pikachu.getId(), Nota.BOM, "Gostei");
+                System.out.println("Nova review criada.");
+            } catch (Exception e) {
+                System.out.println("Erro ao criar review: " + e.getMessage());
+            }
+        } else {
+            System.out.println("Review já existia no banco. Carregada com sucesso.");
         }
         
         if (review1 != null) {
@@ -113,11 +114,61 @@ public class Main {
             System.out.println("Data da última edição: " + review1.getDataUltimaEdicao().format(formatter));
             reviewRepo.atualizar(review1);
 
-            System.out.println("\n > TESTANDO COMENTÁRIOS");
-            Comentario c1 = reviewService.comentarReview("Concordo plenamente!", review1, misty);
-            Comentario c2 = reviewService.responderComentario("Valeu, Misty!", c1, elise);
-            reviewService.responderComentario("De nada!", c2, misty);
-            System.out.println("Discussão criada com sucesso!");
+            if (review1.getComentarios().isEmpty()) {
+                System.out.println("\n > TESTANDO COMENTÁRIOS");
+                Comentario c1 = reviewService.comentarReview("Concordo plenamente!", review1, lucas);
+                Comentario c2 = reviewService.responderComentario("Valeu, lucas!", c1, elise);
+                reviewService.responderComentario("De nada!", c2, lucas);
+                System.out.println("Discussão criada com sucesso!");
+            } else {
+                System.out.println("\n > COMENTÁRIOS JÁ EXISTIAM NO BANCO");
+            }
+
+            System.out.println("\nÁrvore de Comentários da Review:");
+            imprimirArvoreComentarios(review1.getComentarios(), 0);
+        }
+
+        // > TESTANDO WISHLIST
+
+        System.out.println("\n > TESTANDO WISHLIST");
+        
+        userService.mudarTituloTreinador(elise.getEmail(), "Mestre Pokémon");
+        userService.definirPokemonFavorito(elise.getEmail(), pikachu.getId());
+        System.out.println("Perfil da Elise: Título = " + elise.getTituloTreinador() + " | Pokemon Favorito = " + elise.getPokemonFavoritoId());
+
+        try {
+            Review reviewAspectos = reviewService.criarReviewCompleta(
+                Nota.EXCELENTE, "Incrível", eevee, lucas, 
+                5, 5, 4
+            );
+            System.out.println("Review com aspectos criada por " + reviewAspectos.getAutor().getNome() + ":");
+            System.out.println(" - Nota Geral: " + reviewAspectos.getNota());
+            System.out.println(" - Força: " + reviewAspectos.getNotaForca() + " | Design: " + reviewAspectos.getNotaDesign() + " | Competitivo: " + reviewAspectos.getNotaCompetitivo());
+        } catch (Exception e) {
+            System.out.println("Erro ao criar review com aspectos: " + e.getMessage());
+        }
+
+        System.out.println("\nMédias de Aspectos do Eevee:");
+        System.out.println(" - Força: " + String.format("%.1f", pokemonService.calcularMediaForca(eevee)));
+        System.out.println(" - Design: " + String.format("%.1f", pokemonService.calcularMediaDesign(eevee)));
+        System.out.println(" - Competitivo: " + String.format("%.1f", pokemonService.calcularMediaCompetitivo(eevee)));
+        
+
+        System.out.println("\nRanking Top 1 (Melhor Força):");
+        List<Pokemon> rankingForca = pokemonService.gerarRankingPorAspecto(pokemonRepo.listarTodos(), "forca", 1);
+        for (int i = 0; i < rankingForca.size(); i++) {
+            System.out.println((i+1) + "º - " + rankingForca.get(i).getNome() + " (Força: " + String.format("%.1f", pokemonService.calcularMediaForca(rankingForca.get(i))) + ")");
+        }
+
+        System.out.println("\nRanking Top 2 (Geral):");
+        List<Pokemon> ranking = pokemonService.gerarRanking(pokemonRepo.listarTodos(), null, 2);
+        for (int i = 0; i < ranking.size(); i++) {
+            System.out.println((i+1) + "º - " + ranking.get(i).getNome() + " (Média: " + String.format("%.2f", ranking.get(i).calcularMediaNotas()) + ")");
+        }
+
+        System.out.println("\nFeed Público (Mais recentes):");
+        for (Review r : reviewService.listarFeedPublico()) {
+            System.out.println(" - " + r.getAutor().getNome() + " avaliou " + r.getPokemon().getNome() + ": " + r.getAvaliacao());
         }
 
         // > TESTANDO PERSISTÊNCIA
@@ -135,6 +186,7 @@ public class Main {
             for (Pokemon p : eliseCarregada.getDreamTeam()) {
                 System.out.println(" - " + p.getNome());
             }
+            System.out.println("Título salvo no JSON: " + eliseCarregada.getTituloTreinador());
         }
 
         List<Review> reviewsSalvas = reviewRepo2.listarTodas();
@@ -146,22 +198,17 @@ public class Main {
             System.out.println("Nota salva: " + reviewCarregada.getNota());
             System.out.println("Comentário salvo: " + reviewCarregada.getAvaliacao());
             
-            System.out.println("Árvore de Comentários carregada do JSON:");
             imprimirArvoreComentarios(reviewCarregada.getComentarios(), 0);
         }
     }
 
-
-
     private static void imprimirArvoreComentarios(List<Comentario> comentarios, int nivel) {
         for (Comentario c : comentarios) {
-
             String espacos = "   ".repeat(nivel);
             String prefixo = " > ";
             
             System.out.println(espacos + prefixo + c.getAutor().getNome() + ": " + c.getTexto());
             
-
             if (!c.getRespostas().isEmpty()) {
                 imprimirArvoreComentarios(c.getRespostas(), nivel + 1);
             }

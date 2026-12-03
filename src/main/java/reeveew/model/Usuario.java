@@ -10,15 +10,14 @@ public class Usuario {
     private String senha;
     private String fotoPerfil;
     private String descricao;
+    private String tituloTreinador;
+    private Integer pokemonFavoritoId;
     
-    // Salva apenas os IDs no JSON para evitar que o Gson entre em loop
     private List<Integer> dreamTeamIds;
     
-    // Listas em memória (transient = não vão para o JSON)
     private transient List<Pokemon> dreamTeam;
     private transient List<Review> reviews;
 
-    // Construtor completo (útil para novos cadastros)
     public Usuario(String nome, String email, String senha) {
         this.nome = nome;
         this.email = email;
@@ -30,12 +29,11 @@ public class Usuario {
         this.reviews = new ArrayList<>();
     }
 
-    // Construtor antigo (mantido para não quebrar códigos que já usam 2 parâmetros)
     public Usuario(String nome, String email) {
         this(nome, email, "123456"); // Define uma senha padrão provisória
     }
 
-    // --- GETTERS E SETTERS BÁSICOS ---
+
     public String getNome() { return nome; }
     public void setNome(String nome) { this.nome = nome; }
     public String getEmail() { return email; }
@@ -47,9 +45,7 @@ public class Usuario {
     public String getDescricao() { return descricao; }
     public void setDescricao(String descricao) { this.descricao = descricao; }
 
-    // --- GETTERS SEGUROS PARA O GSON E PERSISTÊNCIA ---
 
-    // Retorna a lista de IDs do Dream Team (salva no JSON)
     public List<Integer> getDreamTeamIds() {
         if (dreamTeamIds == null) {
             dreamTeamIds = new ArrayList<>();
@@ -57,7 +53,6 @@ public class Usuario {
         return dreamTeamIds;
     }
 
-    // Retorna os objetos Pokemon do Dream Team (montados na memória)
     public List<Pokemon> getDreamTeam() {
         if (dreamTeam == null) {
             dreamTeam = new ArrayList<>();
@@ -65,7 +60,6 @@ public class Usuario {
         return dreamTeam;
     }
 
-    // Retorna as reviews do usuário
     public List<Review> getReviews() {
         if (reviews == null) {
             reviews = new ArrayList<>();
@@ -73,7 +67,14 @@ public class Usuario {
         return reviews;
     }
 
-    // --- EQUALS E HASHCODE (Baseados no email) ---
+    public String getTituloTreinador() { return tituloTreinador; }
+    
+    public void setTituloTreinador(String tituloTreinador) { this.tituloTreinador = tituloTreinador; }
+
+    public Integer getPokemonFavoritoId() { return pokemonFavoritoId; }
+
+    public void setPokemonFavoritoId(Integer pokemonFavoritoId) { this.pokemonFavoritoId = pokemonFavoritoId; }
+    
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;

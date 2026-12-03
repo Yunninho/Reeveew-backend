@@ -8,6 +8,7 @@ import reeveew.model.Usuario;
 import reeveew.model.Comentario;
 import reeveew.repository.ReviewRepository;
 import reeveew.repository.ComentarioRepository;
+import reeveew.service.ReviewService;
 
 import java.util.Comparator;
 import java.util.List;
@@ -23,10 +24,8 @@ public class ReviewService {
         this.comentarioRepository = comentarioRepository;
     }
 
-    // ==========================================
-    // CRIAÇÃO E VALIDAÇÕES
-    // ==========================================
-
+    // CRIAÇÃO 
+    
     public Review criarReview(Nota nota, String avaliacao, Pokemon pokemon, Usuario autor) {
         if (nota == null) {
             throw new IllegalArgumentException("A nota da review não pode ser nula.");
@@ -40,9 +39,32 @@ public class ReviewService {
         return reviewRepository.salvar(novaReview);
     }
 
-    // ==========================================
+    public Review criarReviewCompleta(Nota notaGeral, String avaliacao, Pokemon pokemon, Usuario autor, 
+                                      Integer notaForca, Integer notaDesign, Integer notaCompetitivo) {
+        
+        if (notaGeral == null) throw new IllegalArgumentException("A nota geral é obrigatória.");
+        
+        validarNotaAspecto(notaForca, "Força");
+        validarNotaAspecto(notaDesign, "Design");
+        validarNotaAspecto(notaCompetitivo, "Competitivo");
+
+        Review novaReview = new Review(notaGeral, avaliacao, pokemon, autor);
+        novaReview.setNota(notaGeral);
+        novaReview.setNotaForca(notaForca);
+        novaReview.setNotaDesign(notaDesign);
+        novaReview.setNotaCompetitivo(notaCompetitivo);
+
+        return reviewRepository.salvar(novaReview); 
+    }
+
+    private void validarNotaAspecto(Integer nota, String aspecto) {
+        if (nota != null && (nota < 1 || nota > 5)) {
+            throw new IllegalArgumentException("A nota de " + aspecto + " deve ser entre 1 e 5.");
+        }
+    }
+
+
     // COMENTÁRIOS E RESPOSTAS
-    // ==========================================
 
     public Comentario comentarReview(String texto, Review review, Usuario autor) {
         if (texto == null || texto.trim().isEmpty()) {
@@ -53,8 +75,8 @@ public class ReviewService {
         }
 
         Comentario novo = new Comentario(texto, autor, review.getId());
-        review.getComentarios().add(novo); // Adiciona na memória
-        return comentarioRepository.salvar(novo); // Persiste no JSON
+        review.getComentarios().add(novo);
+        return comentarioRepository.salvar(novo);
     }
 
     public Comentario responderComentario(String texto, Comentario comentarioPai, Usuario autor) {
@@ -68,13 +90,11 @@ public class ReviewService {
         Comentario resposta = new Comentario(texto, autor, comentarioPai.getIdReviewPai());
         resposta.setIdComentarioPai(comentarioPai.getId());
         
-        comentarioPai.getRespostas().add(resposta); // Adiciona na árvore em memória
-        return comentarioRepository.salvar(resposta); // Persiste no JSON
+        comentarioPai.getRespostas().add(resposta);
+        return comentarioRepository.salvar(resposta);
     }
 
-    // ==========================================
     // FILTROS E FEED
-    // ==========================================
 
     public List<Review> filtrarPorPokemon(int pokemonId) {
         return reviewRepository.buscarPorPokemon(pokemonId);
@@ -92,10 +112,8 @@ public class ReviewService {
         return todas;
     }
 
-    // NOVO: Método para a Wishlist (Item 4 - Conteúdos Públicos)
     public List<Review> listarFeedPublico() {
         List<Review> todas = reviewRepository.listarTodas();
-        // Ordena da mais recente para a mais antiga
         todas.sort((r1, r2) -> r2.getDataCriacao().compareTo(r1.getDataCriacao()));
         return todas;
     }

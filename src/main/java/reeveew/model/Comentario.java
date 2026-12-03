@@ -11,11 +11,9 @@ public class Comentario {
     private Usuario autor;
     private LocalDateTime dataCriacao;
     
-    // Salva apenas os IDs no JSON para evitar loop infinito (referência circular)
     private String idReviewPai;
     private String idComentarioPai;
 
-    // A lista de respostas fica na memória (transient = não vai para o JSON)
     private transient List<Comentario> respostas;
 
     public Comentario(String texto, Usuario autor, String idReviewPai) {
@@ -26,8 +24,6 @@ public class Comentario {
         this.idReviewPai = idReviewPai;
         this.respostas = new ArrayList<>();
     }
-
-    // --- Getters e Setters ---
 
     public String getId() { 
         return id; 

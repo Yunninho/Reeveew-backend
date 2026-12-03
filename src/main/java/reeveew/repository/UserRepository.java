@@ -8,16 +8,15 @@ import java.util.*;
 public class UserRepository {
 
     private final Map<String, Usuario> byEmail = new LinkedHashMap<>();
-    private PokemonRepository pokemonRepository; // NOVO: Dependência do PokemonRepository
+    private PokemonRepository pokemonRepository;
 
     public UserRepository() {
         load();
     }
 
-    // NOVO: O UserService vai chamar esse método para injetar o PokemonRepository
     public void setPokemonRepository(PokemonRepository pokemonRepository) {
         this.pokemonRepository = pokemonRepository;
-        religarDreamTeam(); // Assim que receber o repo, tenta religar os pokémons
+        religarDreamTeam(); 
     }
 
     private void load() {
@@ -28,12 +27,11 @@ public class UserRepository {
         }
     }
 
-    // NOVO: Transforma a lista de IDs (que veio do JSON) na lista de Objetos Pokemon reais
     private void religarDreamTeam() {
         if (pokemonRepository == null) return;
         
         for (Usuario u : byEmail.values()) {
-            u.getDreamTeam().clear(); // Limpa a lista em memória para não duplicar
+            u.getDreamTeam().clear();
             for (Integer id : u.getDreamTeamIds()) {
                 pokemonRepository.buscarPorId(id).ifPresent(p -> u.getDreamTeam().add(p));
             }

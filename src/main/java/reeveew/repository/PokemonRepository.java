@@ -27,7 +27,6 @@ public class PokemonRepository {
         JsonStorage.save(JsonStorage.POKEMONS_FILE, new ArrayList<>(byId.values()));
     }
 
-    // --- OPERAÇÕES DE ESCRITA (CRUD) ---
 
     public Pokemon salvar(Pokemon pokemon) {
         byId.put(pokemon.getId(), pokemon);
@@ -48,8 +47,6 @@ public class PokemonRepository {
         return removed;
     }
 
-    // --- OPERAÇÕES DE LEITURA ---
-
     public Optional<Pokemon> buscarPorId(int id) {
         return Optional.ofNullable(byId.get(id));
     }
@@ -58,10 +55,11 @@ public class PokemonRepository {
         return new ArrayList<>(byId.values());
     }
 
-    // Método extra opcional: buscar direto no banco por tipo (útil para filtros)
     public List<Pokemon> buscarPorTipo(Type tipo) {
         return byId.values().stream()
                 .filter(p -> p.possuiTipo(tipo))
                 .collect(Collectors.toList());
     }
+
+
 }

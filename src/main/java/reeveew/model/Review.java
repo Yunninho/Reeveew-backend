@@ -5,21 +5,25 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-//ideia: seria legal se as reviews pudessem começar uma discussão, ter comentários embaixo dos comentários
 public class Review {
 
-    private String id; // NOVO: Necessário para amarrar os comentários
+    private String id;
+    
     private Nota nota;
+
+    private Integer notaForca;       
+    private Integer notaDesign;      
+    private Integer notaCompetitivo; 
+
     private String avaliacao;
     private Pokemon pokemon;
     private Usuario autor; 
     private LocalDateTime dataCriacao;
-    private LocalDateTime dataUltimaEdicao; // NOVO: Exigido pelo UserService
-    private transient List<Comentario> comentarios; // NOVO: Para a feature de comentários
+    private LocalDateTime dataUltimaEdicao;
+    private transient List<Comentario> comentarios; 
 
     public Review(Nota nota, String avaliacao, Pokemon pokemon, Usuario autor) {
-        this.id = UUID.randomUUID().toString(); // Gera um ID único
-        this.nota = nota;
+        this.id = UUID.randomUUID().toString(); 
         this.avaliacao = avaliacao;
         this.pokemon = pokemon;
         this.autor = autor;
@@ -30,12 +34,12 @@ public class Review {
     public void editarConteudo(Nota novaNota, String novaAvaliacao) {
         this.nota = novaNota;
         this.avaliacao = novaAvaliacao;
-        this.dataUltimaEdicao = LocalDateTime.now(); // Atualiza a data de edição
+        this.dataUltimaEdicao = LocalDateTime.now();
     }
 
     public void editarNota(Nota novaNota) {
         this.nota = novaNota;
-        this.dataUltimaEdicao = LocalDateTime.now(); // Atualiza a data de edição
+        this.dataUltimaEdicao = LocalDateTime.now();
     }
 
     public boolean pertenceAoAutor(Usuario user) {
@@ -46,7 +50,6 @@ public class Review {
         return this.avaliacao != null && !this.avaliacao.trim().isEmpty();
     }
 
-    // --- Getters e Setters ---
 
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
@@ -55,9 +58,19 @@ public class Review {
         return nota;
     }
 
-    public void setNota(Nota nota) {
-        this.nota = nota;
-    }
+    public Integer getNotaForca() { return notaForca; }
+
+    public void setNotaForca(Integer notaForca) { this.notaForca = notaForca; }
+
+    public Integer getNotaDesign() { return notaDesign; }
+
+    public void setNotaDesign(Integer notaDesign) { this.notaDesign = notaDesign; }
+
+    public Integer getNotaCompetitivo() { return notaCompetitivo; }
+
+    public void setNotaCompetitivo(Integer notaCompetitivo) { this.notaCompetitivo = notaCompetitivo; }
+
+    public void setNota(Nota nota) { this.nota = nota; }
 
     public String getAvaliacao() {
         return avaliacao;

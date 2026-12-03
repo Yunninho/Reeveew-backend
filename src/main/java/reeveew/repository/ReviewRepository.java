@@ -24,11 +24,16 @@ public class ReviewRepository {
         List<Review> carregadas = JsonStorage.loadList(
                 JsonStorage.REVIEWS_FILE, JsonStorage.listOf(Review.class));
 
+        boolean precisaSalvar = false;
+        
         for (Review r : carregadas) {
-            Pokemon canonicalP = pokemonRepository.buscarPorId(r.getPokemon().getId())
-                                                  .orElse(r.getPokemon());
-            Usuario canonicalU = userRepository.buscarPorEmail(r.getAutor().getEmail())
-                                               .orElse(r.getAutor());
+            if (r.getId() == null) {
+                r.setId(java.util.UUID.randomUUID().toString());
+                precisaSalvar = true;
+            }
+
+            Pokemon canonicalP = pokemonRepository.buscarPorId(r.getPokemon().getId()).orElse(r.getPokemon());
+            Usuario canonicalU = userRepository.buscarPorEmail(r.getAutor().getEmail()).orElse(r.getAutor());
             
             r.setPokemon(canonicalP);
             r.setAutor(canonicalU);
@@ -36,6 +41,8 @@ public class ReviewRepository {
             canonicalP.getReviews().add(r);
             reviews.add(r);
         }
+        
+        if (precisaSalvar) persist();
     }
 
     private void persist() {
@@ -45,6 +52,7 @@ public class ReviewRepository {
     public Review salvar(Review review) {
         boolean duplicada = buscarPorAutorEPokemon(
                 review.getAutor().getEmail(), review.getPokemon().getId()).isPresent();
+        
         if (duplicada) {
             throw new ReviewDuplicada("Usuário já avaliou este Pokémon.");
         }
@@ -53,6 +61,10 @@ public class ReviewRepository {
         review.getPokemon().getReviews().add(review);
         persist();
         return review;
+    }
+
+    public void atualizar(Review review) {
+        persist();
     }
 
     public List<Review> listarTodas() {
@@ -72,10 +84,6 @@ public class ReviewRepository {
                         && r.getPokemon() != null 
                         && r.getPokemon().getId() == pokemonId)
                 .findFirst();
-    }
-
-    public void atualizar(Review review) {
-        persist();
     }
 
     public boolean remover(Review review) {

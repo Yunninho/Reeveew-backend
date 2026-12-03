@@ -21,13 +21,11 @@ import com.google.gson.reflect.TypeToken;
 
 public final class JsonStorage {
 
-    // Pasta onde os arquivos JSON serão salvos
     public static final Path DATA_DIR      = Paths.get("data");
     public static final Path USERS_FILE    = DATA_DIR.resolve("usuarios.json");
     public static final Path POKEMONS_FILE = DATA_DIR.resolve("pokemons.json");
     public static final Path REVIEWS_FILE  = DATA_DIR.resolve("reviews.json");
 
-    // Configuração do Gson
     private static final Gson GSON = new GsonBuilder()
             .setPrettyPrinting()
             .serializeNulls()
@@ -37,9 +35,8 @@ public final class JsonStorage {
                     (json, type, ctx) -> LocalDateTime.parse(json.getAsString()))
             .create();
 
-    private JsonStorage() {} // Construtor privado (classe utilitária)
+    private JsonStorage() {} 
 
-    // Lê uma lista de um arquivo JSON
     public static <T> List<T> loadList(Path path, Type listType) {
         if (!Files.exists(path)) return new ArrayList<>();
         try (Reader r = Files.newBufferedReader(path)) {
@@ -50,10 +47,9 @@ public final class JsonStorage {
         }
     }
 
-    // Salva qualquer objeto em um arquivo JSON
     public static void save(Path path, Object data) {
         try {
-            Files.createDirectories(path.getParent()); // Cria a pasta 'data' se não existir
+            Files.createDirectories(path.getParent()); 
             try (Writer w = Files.newBufferedWriter(path)) {
                 GSON.toJson(data, w);
             }
@@ -62,7 +58,6 @@ public final class JsonStorage {
         }
     }
 
-    // Helper para pegar o Type de List<T> (necessário para o Gson)
     public static Type listOf(Class<?> clazz) {
         return TypeToken.getParameterized(List.class, clazz).getType();
     }

@@ -14,7 +14,6 @@ public class ReviewRepository {
     private final PokemonRepository pokemonRepository;
     private final UserRepository userRepository;
 
-    // O construtor recebe os outros repositórios para poder "religar" os objetos
     public ReviewRepository(PokemonRepository pokemonRepository, UserRepository userRepository) {
         this.pokemonRepository = pokemonRepository;
         this.userRepository = userRepository;
@@ -26,7 +25,6 @@ public class ReviewRepository {
                 JsonStorage.REVIEWS_FILE, JsonStorage.listOf(Review.class));
 
         for (Review r : carregadas) {
-            // Reconecta a Review ao Pokémon e Usuário oficiais (evita criar clones na memória)
             Pokemon canonicalP = pokemonRepository.buscarPorId(r.getPokemon().getId())
                                                   .orElse(r.getPokemon());
             Usuario canonicalU = userRepository.buscarPorEmail(r.getAutor().getEmail())
@@ -35,7 +33,6 @@ public class ReviewRepository {
             r.setPokemon(canonicalP);
             r.setAutor(canonicalU);
 
-            // Adiciona a review de volta na lista (transient) do Pokémon
             canonicalP.getReviews().add(r);
             reviews.add(r);
         }
@@ -46,7 +43,6 @@ public class ReviewRepository {
     }
 
     public Review salvar(Review review) {
-        // Regra de negócio: Um usuário só pode avaliar o mesmo pokémon uma vez
         boolean duplicada = buscarPorAutorEPokemon(
                 review.getAutor().getEmail(), review.getPokemon().getId()).isPresent();
         if (duplicada) {
@@ -81,7 +77,7 @@ public class ReviewRepository {
     public void atualizar(Review review) {
         persist();
     }
-    
+
     public boolean remover(Review review) {
         boolean removed = reviews.remove(review);
         if (removed) {

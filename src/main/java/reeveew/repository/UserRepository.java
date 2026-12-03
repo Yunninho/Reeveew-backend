@@ -7,7 +7,6 @@ import java.util.*;
 
 public class UserRepository {
 
-    // Usamos um Map para buscar rápido pelo e-mail
     private final Map<String, Usuario> byEmail = new LinkedHashMap<>();
 
     public UserRepository() {

@@ -12,5 +12,5 @@ public interface PokemonRepository extends JpaRepository<Pokemon, Long> {
 
     boolean existsByDexNumber(Integer dexNumber);
 
-    List<Pokemon> findByTypes(String type);
+    List<Pokemon> findByTypesContainingIgnoreCase(String type);
 }

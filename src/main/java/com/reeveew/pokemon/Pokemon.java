@@ -37,6 +37,9 @@ public class Pokemon {
     @Column(name = "height", nullable = false)
     private Integer height;
 
+    @OneToMany(mappedBy = "pokemon", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Review> reviews = new ArrayList<>();
+
     //Quando é um elemento simples, usa Column, quando é uma lista usa o truque da tabela auxiliar e quando é uma lista de outra classe
     // usa OneToMany, quando é uma classe sozinha usa ManyToOne
     //@OneToMany(mappedBy = "pokemon", cascade = CascadeType.ALL, orphanRemoval = true)
@@ -48,13 +51,26 @@ public class Pokemon {
 
     //Construtor padrão
     public Pokemon(Integer dexNumber, String name,Integer weight, Integer height,List<String> types) {
+        if (dexNumber == null || dexNumber <= 0) {
+            throw new IllegalArgumentException("O número da Pokédex deve ser maior que zero.");
+        }
+        if (weight == null || weight <= 0) {
+            throw new IllegalArgumentException("O peso do Pokémon deve ser maior que zero.");
+        }
+        if (height == null || height <= 0) {
+            throw new IllegalArgumentException("A altura do Pokémon deve ser maior que zero.");
+        }
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("O nome do Pokémon é obrigatório.");
+        }
+        if (types == null || types.isEmpty()) {
+            throw new IllegalArgumentException("O Pokémon deve ter ao menos um tipo.");
+        }
         this.dexNumber = dexNumber;
         this.name = name;
         this.weight = weight;
         this.height = height;
-        if (types != null) {
-            this.types = new ArrayList<>(types);
-        }
+        this.types = new ArrayList<>(types);
     }
 
     // Getters
@@ -74,7 +90,7 @@ public class Pokemon {
         return types;
     }
 
-    //public List<Review> getReviews() {
-        //return reviews;
-    //}
+    public List<Review> getReviews() {
+        return reviews;
+    }
 }

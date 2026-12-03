@@ -15,6 +15,7 @@ import java.util.List;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonDeserializer;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonPrimitive;
 import com.google.gson.JsonSerializer;
 import com.google.gson.reflect.TypeToken;
@@ -34,7 +35,30 @@ public final class JsonStorage {
                     (src, type, ctx) -> new JsonPrimitive(src.toString()))
             .registerTypeAdapter(LocalDateTime.class, (JsonDeserializer<LocalDateTime>)
                     (json, type, ctx) -> LocalDateTime.parse(json.getAsString()))
+            .registerTypeAdapter(Integer.class, (JsonDeserializer<Integer>)
+                    (json, type, ctx) -> parseInteger(json))
+            .registerTypeAdapter(Integer.TYPE, (JsonDeserializer<Integer>)
+                    (json, type, ctx) -> parseInteger(json))
             .create();
+
+    private static int parseInteger(JsonElement json) {
+        if (json == null || json.isJsonNull()) {
+            return 0;
+        }
+        try {
+            return json.getAsInt();
+        } catch (RuntimeException e) {
+            String value = json.getAsString().replaceAll("[^0-9.-]", "");
+            if (value.isEmpty()) {
+                return 0;
+            }
+            try {
+                return (int) Double.parseDouble(value);
+            } catch (NumberFormatException ignored) {
+                return 0;
+            }
+        }
+    }
 
     private JsonStorage() {} 
 

@@ -20,7 +20,7 @@ import reeveew.model.Nota;
 import reeveew.model.Pokemon;
 import reeveew.model.Review;
 import reeveew.model.Usuario;
-import reeveew.service.PokeApiService.PokemonDTO;
+import reeveew.service.PokeApiPokemonResponse;
 
 /**
  * Tela principal, dividida em duas partes:
@@ -186,11 +186,17 @@ public class TelaPrincipal {
             return;
         }
         try {
-            PokemonDTO dto = app.getPokeApiService().buscarPokemon(nome);
+            PokeApiPokemonResponse dto = app.getPokeApiService().buscarPokemon(nome);
 
-            // A PokéAPI só devolve id, nome e imagem; o resto fica vazio
-            Pokemon pokemon = new Pokemon(dto.nome(), dto.id(), "", "", "", 0, List.of());
-            pokemon.adicionarFoto(dto.spriteUrl());
+            Pokemon pokemon = new Pokemon(
+                    dto.name(),
+                    dto.id(),
+                    "",
+                    dto.height() == null ? 0 : dto.height(),
+                    dto.weight() == null ? 0 : dto.weight(),
+                    0,
+                    List.of());
+            pokemon.adicionarFoto(app.getPokeApiService().getSpriteUrl(dto.id()));
             app.getPokemonRepository().salvar(pokemon);
 
             campoBusca.clear();

@@ -1,32 +1,41 @@
 package reeveew.model;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
 
 //ideia: seria legal se as reviews pudessem começar uma discussão, ter comentários embaixo dos comentários
 public class Review {
 
-
+    private String id; // NOVO: Necessário para amarrar os comentários
     private Nota nota;
     private String avaliacao;
     private Pokemon pokemon;
     private Usuario autor; 
     private LocalDateTime dataCriacao;
+    private LocalDateTime dataUltimaEdicao; // NOVO: Exigido pelo UserService
+    private transient List<Comentario> comentarios; // NOVO: Para a feature de comentários
 
     public Review(Nota nota, String avaliacao, Pokemon pokemon, Usuario autor) {
-        this.nota = nota    ;
+        this.id = UUID.randomUUID().toString(); // Gera um ID único
+        this.nota = nota;
         this.avaliacao = avaliacao;
         this.pokemon = pokemon;
         this.autor = autor;
         this.dataCriacao = LocalDateTime.now();
+        this.comentarios = new ArrayList<>();
     }
 
     public void editarConteudo(Nota novaNota, String novaAvaliacao) {
         this.nota = novaNota;
         this.avaliacao = novaAvaliacao;
+        this.dataUltimaEdicao = LocalDateTime.now(); // Atualiza a data de edição
     }
 
     public void editarNota(Nota novaNota) {
         this.nota = novaNota;
+        this.dataUltimaEdicao = LocalDateTime.now(); // Atualiza a data de edição
     }
 
     public boolean pertenceAoAutor(Usuario user) {
@@ -36,6 +45,11 @@ public class Review {
     public boolean temComentario() {
         return this.avaliacao != null && !this.avaliacao.trim().isEmpty();
     }
+
+    // --- Getters e Setters ---
+
+    public String getId() { return id; }
+    public void setId(String id) { this.id = id; }
 
     public Nota getNota() {
         return nota;
@@ -75,5 +89,18 @@ public class Review {
 
     public void setDataCriacao(LocalDateTime dataCriacao) {
         this.dataCriacao = dataCriacao;
+    }
+
+    public LocalDateTime getDataUltimaEdicao() {
+        return dataUltimaEdicao;
+    }
+
+    public void setDataUltimaEdicao(LocalDateTime dataUltimaEdicao) {
+        this.dataUltimaEdicao = dataUltimaEdicao;
+    }
+
+    public List<Comentario> getComentarios() {
+        if (comentarios == null) comentarios = new ArrayList<>();
+        return comentarios;
     }
 }

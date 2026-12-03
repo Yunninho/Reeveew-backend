@@ -1,0 +1,51 @@
+/* Estilo da interface (tema escuro) */
+
+.root {
+    -fx-base: #2b3340;                 /* cor dos botões e campos */
+    -fx-background: #15191f;           /* fundo da janela */
+    -fx-control-inner-background: #20262f;
+    -fx-accent: #e5484d;               /* item selecionado */
+    -fx-focus-color: #e5484d;
+    -fx-font-size: 14px;
+}
+
+.label {
+    -fx-text-fill: #e8edf3;
+}
+
+.titulo {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.topo {
+    -fx-background-color: #0e1116;
+    -fx-padding: 12 16 12 16;
+    -fx-alignment: center-left;
+}
+
+.estrelas {
+    -fx-text-fill: #f5b83d;
+    -fx-font-size: 16px;
+}
+
+.erro {
+    -fx-text-fill: #ff6b6b;
+}
+
+.text-field, .text-area {
+    -fx-text-fill: #e8edf3;
+    -fx-prompt-text-fill: #8b97a8;
+}
+
+.button {
+    -fx-background-color: #e5484d;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #f0595e;
+}

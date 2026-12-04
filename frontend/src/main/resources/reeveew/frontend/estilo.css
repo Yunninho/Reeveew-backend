@@ -1,17 +1,17 @@
-/* Estilo da interface (tema escuro) */
+/* Paleta inspirada nos tons de creme, caramelo e vermelho da logo. */
 
 .root {
-    -fx-base: #2b3340;                 /* cor dos botões e campos */
-    -fx-background: #15191f;           /* fundo da janela */
-    -fx-control-inner-background: #20262f;
-    -fx-accent: #e5484d;               /* item selecionado */
-    -fx-focus-color: #e5484d;
+    -fx-base: #302b26;
+    -fx-background: #211e1a;
+    -fx-control-inner-background: #302b26;
+    -fx-accent: #a05255;
+    -fx-focus-color: #c99a61;
     -fx-font-size: 14px;
     -fx-font-family: "Inter";
 }
 
 .label {
-    -fx-text-fill: #e8edf3;
+    -fx-text-fill: #f2e8d7;
 }
 
 .titulo, .Titulo {
@@ -27,13 +27,13 @@
 }
 
 .topo {
-    -fx-background-color: #0e1116;
+    -fx-background-color: #191714;
     -fx-padding: 12 16 12 16;
     -fx-alignment: center-left;
 }
 
 .estrelas {
-    -fx-text-fill: #f5b83d;
+    -fx-text-fill: #d7ad70;
     -fx-font-size: 16px;
 }
 
@@ -43,16 +43,16 @@
 }
 
 .erro {
-    -fx-text-fill: #ff6b6b;
+    -fx-text-fill: #e58b83;
 }
 
 .text-field, .text-area {
-    -fx-text-fill: #e8edf3;
-    -fx-prompt-text-fill: #8b97a8;
+    -fx-text-fill: #f2e8d7;
+    -fx-prompt-text-fill: #b7a995;
 }
 
 .button {
-    -fx-background-color: #e5484d;
+    -fx-background-color: #965054;
     -fx-text-fill: white;
     -fx-font-family: "Inter";
     -fx-font-weight: bold;
@@ -61,5 +61,69 @@
 }
 
 .button:hover {
-    -fx-background-color: #f0595e;
+    -fx-background-color: #ad6263;
+}
+
+.list-view, .combo-box, .text-field, .text-area {
+    -fx-background-color: #302b26;
+    -fx-border-color: #51463a;
+    -fx-border-radius: 6;
+}
+
+.list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #f2e8d7;
+}
+
+.list-cell:filled:selected, .list-cell:filled:selected:hover {
+    -fx-background-color: #765044;
+    -fx-text-fill: #fff7e9;
+}
+
+.list-cell:filled:hover {
+    -fx-background-color: #40372e;
+}
+
+.combo-box .list-cell {
+    -fx-background-color: #302b26;
+    -fx-text-fill: #f2e8d7;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #302b26;
+    -fx-border-color: #51463a;
+}
+
+.profile-avatar {
+    -fx-background-radius: 64;
+    -fx-border-color: #d7ad70;
+    -fx-border-radius: 64;
+    -fx-border-width: 2;
+    -fx-padding: 2;
+}
+
+.profile-avatar-background {
+    -fx-fill: #40372e;
+}
+
+.dream-team-row {
+    -fx-spacing: 12;
+}
+
+.dream-team-slot {
+    -fx-alignment: center;
+    -fx-background-radius: 48;
+    -fx-border-color: transparent;
+    -fx-border-radius: 48;
+    -fx-cursor: hand;
+}
+
+.dream-team-slot:hover {
+    -fx-background-color: #40372e;
+}
+
+.dream-team-slot-selecionado {
+    -fx-background-color: #40372e;
+    -fx-border-color: #d7ad70;
+    -fx-border-width: 2;
 }

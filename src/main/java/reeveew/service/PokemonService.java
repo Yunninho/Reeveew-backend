@@ -65,6 +65,17 @@ public class PokemonService {
         pokemons.sort(comparator);
     }
 
+    public List<Pokemon> ordenar(List<Pokemon> pokemons, OrdenacaoPokemon ordenacao) {
+        Comparator<Pokemon> comparator = switch (ordenacao) {
+            case NUMERO_CRESCENTE -> Comparator.comparingInt(Pokemon::getId);
+            case NUMERO_DECRESCENTE -> Comparator.comparingInt(Pokemon::getId).reversed();
+            case NOME_CRESCENTE -> Comparator.comparing(Pokemon::getNome, String.CASE_INSENSITIVE_ORDER);
+            case NOME_DECRESCENTE ->
+                    Comparator.comparing(Pokemon::getNome, String.CASE_INSENSITIVE_ORDER).reversed();
+        };
+        return pokemons.stream().sorted(comparator).toList();
+    }
+
     // VALIDAÇÕES
 
     public void validarNovoPokemon(Pokemon pokemon) {

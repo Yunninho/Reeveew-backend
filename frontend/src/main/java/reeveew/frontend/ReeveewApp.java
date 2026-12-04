@@ -11,6 +11,7 @@ import reeveew.repository.PokemonRepository;
 import reeveew.repository.ReviewRepository;
 import reeveew.repository.UserRepository;
 import reeveew.service.PokeApiService;
+import reeveew.service.PokemonService;
 import reeveew.service.ReviewService;
 import reeveew.service.UserService;
 
@@ -35,6 +36,7 @@ public class ReeveewApp extends Application {
     private ReviewService reviewService;
     private UserService userService;
     private PokeApiService pokeApiService;
+    private PokemonService pokemonService;
 
     public static void main(String[] args) {
         launch(args);
@@ -53,6 +55,7 @@ public class ReeveewApp extends Application {
         reviewService = new ReviewService(reviewRepository, comentarioRepository);
         userService = new UserService(userRepository, pokemonRepository, reviewRepository);
         pokeApiService = new PokeApiService();
+        pokemonService = new PokemonService(pokemonRepository, pokeApiService);
 
         janela.setTitle("Reeveew");
         mostrarLogin();
@@ -97,4 +100,5 @@ public class ReeveewApp extends Application {
     public ReviewService getReviewService() { return reviewService; }
     public UserService getUserService() { return userService; }
     public PokeApiService getPokeApiService() { return pokeApiService; }
+    public PokemonService getPokemonService() { return pokemonService; }
 }

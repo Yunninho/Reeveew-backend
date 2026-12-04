@@ -9,6 +9,7 @@ import reeveew.model.Type;
 import reeveew.model.Usuario;
 import reeveew.repository.PokemonRepository;
 import reeveew.service.PokeApiService;
+import reeveew.service.OrdenacaoPokemon;
 import reeveew.service.PokemonService;
 
 import java.util.List;
@@ -46,6 +47,22 @@ class PokemonServiceTest {
 
         pokemonService.ordenarPorNome(pokemons, true);
         assertEquals(List.of(eevee, pikachu), pokemons);
+    }
+
+    @Test
+    void ordenaPorNumeroENomeSemModificarListaOriginal() {
+        Pokemon charmander = new Pokemon("Charmander", 4, "", 6, 8, 1, List.of(Type.FOGO));
+        List<Pokemon> original = List.of(pikachu, eevee, charmander);
+
+        assertEquals(List.of(charmander, pikachu, eevee),
+                pokemonService.ordenar(original, OrdenacaoPokemon.NUMERO_CRESCENTE));
+        assertEquals(List.of(eevee, pikachu, charmander),
+                pokemonService.ordenar(original, OrdenacaoPokemon.NUMERO_DECRESCENTE));
+        assertEquals(List.of(charmander, eevee, pikachu),
+                pokemonService.ordenar(original, OrdenacaoPokemon.NOME_CRESCENTE));
+        assertEquals(List.of(pikachu, eevee, charmander),
+                pokemonService.ordenar(original, OrdenacaoPokemon.NOME_DECRESCENTE));
+        assertEquals(List.of(pikachu, eevee, charmander), original);
     }
 
     @Test

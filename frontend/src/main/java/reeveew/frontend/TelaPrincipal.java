@@ -23,6 +23,7 @@ import reeveew.model.Pokemon;
 import reeveew.model.Review;
 import reeveew.model.Usuario;
 import reeveew.service.PokeApiService.PokemonDTO;
+import reeveew.service.OrdenacaoPokemon;
 
 /**
  * Tela principal, dividida em duas partes:
@@ -38,6 +39,7 @@ public class TelaPrincipal {
     // Esquerda
     private final ListView<Pokemon> listaPokemons = new ListView<>();
     private final TextField campoBusca = new TextField();
+    private final ComboBox<OrdenacaoPokemon> ordenacaoPokemons = new ComboBox<>();
 
     // Direita
     private final ImageView imagem = new ImageView();
@@ -104,6 +106,10 @@ public class TelaPrincipal {
         // Quando clica em um Pokémon, mostra os dados dele
         listaPokemons.getSelectionModel().selectedItemProperty()
                 .addListener((obs, antigo, novo) -> mostrarPokemon(novo));
+        ordenacaoPokemons.getItems().setAll(OrdenacaoPokemon.values());
+        ordenacaoPokemons.setValue(OrdenacaoPokemon.NUMERO_CRESCENTE);
+        ordenacaoPokemons.setMaxWidth(Double.MAX_VALUE);
+        ordenacaoPokemons.setOnAction(evento -> atualizarListaPokemons());
 
         campoBusca.setPromptText("Nome do Pokémon ou ID");
         Button botaoBuscar = new Button("Adicionar");
@@ -111,10 +117,12 @@ public class TelaPrincipal {
 
         Label tituloPokemons = new Label("Pokémon");
         tituloPokemons.getStyleClass().add("subtitulo");
+        Label tituloOrdenacao = new Label("Ordenar por:");
+        tituloOrdenacao.getStyleClass().add("subtitulo");
         Label tituloBusca = new Label("Buscar na PokéAPI:");
         tituloBusca.getStyleClass().add("subtitulo");
         VBox esquerda = new VBox(10,
-                tituloPokemons, listaPokemons,
+                tituloPokemons, tituloOrdenacao, ordenacaoPokemons, listaPokemons,
                 tituloBusca, campoBusca, botaoBuscar);
         esquerda.setPadding(new Insets(16));
         esquerda.setPrefWidth(260);
@@ -172,7 +180,13 @@ public class TelaPrincipal {
     // Ações
 
     private void atualizarListaPokemons() {
-        listaPokemons.getItems().setAll(app.getPokemonRepository().listarTodos());
+        Pokemon selecionado = listaPokemons.getSelectionModel().getSelectedItem();
+        List<Pokemon> pokemons = app.getPokemonService().ordenar(
+                app.getPokemonRepository().listarTodos(), ordenacaoPokemons.getValue());
+        listaPokemons.getItems().setAll(pokemons);
+        if (selecionado != null) {
+            listaPokemons.getSelectionModel().select(selecionado);
+        }
     }
 
     //Mostra imagem, nome, média e reviews do Pokémon escolhido

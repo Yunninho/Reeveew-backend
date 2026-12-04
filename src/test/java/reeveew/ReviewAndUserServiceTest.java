@@ -5,6 +5,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import reeveew.exception.CredenciaisInvalidas;
+import reeveew.exception.DreamTeamCheio;
 import reeveew.exception.LimiteCaractere;
 import reeveew.exception.ReviewDuplicada;
 import reeveew.model.Nota;
@@ -168,6 +169,28 @@ class ReviewAndUserServiceTest {
         String textoGrande = "a".repeat(151);
         assertThrows(LimiteCaractere.class,
                 () -> userService.editarDescricao(usuario.getEmail(), textoGrande));
+    }
+
+    @Test
+    void adicionaRemoveEValidaDreamTeam() {
+        userService.adicionarPokeDreamTeam(usuario.getEmail(), pokemon.getId());
+        assertEquals(List.of(pokemon), usuario.getDreamTeam());
+        assertEquals(List.of(pokemon.getId()), usuario.getDreamTeamIds());
+
+        assertThrows(IllegalArgumentException.class,
+                () -> userService.adicionarPokeDreamTeam(usuario.getEmail(), pokemon.getId()));
+
+        for (int id = 100; id < 105; id++) {
+            pokemonRepository.salvar(new Pokemon("Pokemon" + id, id, "", 1, 1, 1, List.of(reeveew.model.Type.NORMAL)));
+            userService.adicionarPokeDreamTeam(usuario.getEmail(), id);
+        }
+        pokemonRepository.salvar(new Pokemon("Ultimo", 105, "", 1, 1, 1, List.of(reeveew.model.Type.NORMAL)));
+        assertThrows(DreamTeamCheio.class,
+                () -> userService.adicionarPokeDreamTeam(usuario.getEmail(), 105));
+
+        userService.removerPokeDreamTeam(usuario.getEmail(), pokemon.getId());
+        assertEquals(5, usuario.getDreamTeam().size());
+        assertFalse(usuario.getDreamTeamIds().contains(pokemon.getId()));
     }
 
     @Test

@@ -12,17 +12,23 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Tooltip;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
+import reeveew.model.Type;
 import reeveew.model.Nota;
 import reeveew.model.Pokemon;
 import reeveew.model.Review;
 import reeveew.model.Usuario;
 import reeveew.service.PokeApiService.PokemonDTO;
+import reeveew.service.OrdenacaoPokemon;
+
+import java.util.EnumMap;
+import java.util.Map;
 
 /**
  * Tela principal, dividida em duas partes:
@@ -37,17 +43,21 @@ public class TelaPrincipal {
 
     // Esquerda
     private final ListView<Pokemon> listaPokemons = new ListView<>();
+    private final TextField pesquisaListaPokemons = new TextField();
     private final TextField campoBusca = new TextField();
+    private final ComboBox<OrdenacaoPokemon> ordenacaoPokemons = new ComboBox<>();
 
     // Direita
     private final ImageView imagem = new ImageView();
     private final Label nomePokemon = new Label("Escolha um Pokémon na lista");
     private final Label mediaPokemon = new Label();
+    private final HBox tiposPokemon = new HBox(6);
     private final ListView<Review> listaReviews = new ListView<>();
     private final ComboBox<Nota> campoNota = new ComboBox<>();
     private final TextArea campoComentario = new TextArea();
     private final Button botaoPublicar = new Button("Publicar review");
     private final Button botaoCancelarEdicao = new Button("Cancelar edição");
+    private final Map<Type, Image> iconesTipos = new EnumMap<>(Type.class);
 
     private Pokemon pokemonSelecionado; // Pokémon clicado na lista
     private Review reviewEmEdicao;
@@ -97,13 +107,27 @@ public class TelaPrincipal {
             @Override
             protected void updateItem(Pokemon p, boolean vazio) {
                 super.updateItem(p, vazio);
-                setText(vazio || p == null ? null : "#" + p.getId() + "  " + p.getNome());
+                if (vazio || p == null) {
+                    setText(null);
+                    setGraphic(null);
+                    return;
+                }
+
+                setText("#" + p.getId() + "  " + p.getNome());
+                setGraphic(null);
             }
         });
 
         // Quando clica em um Pokémon, mostra os dados dele
         listaPokemons.getSelectionModel().selectedItemProperty()
                 .addListener((obs, antigo, novo) -> mostrarPokemon(novo));
+        ordenacaoPokemons.getItems().setAll(OrdenacaoPokemon.values());
+        ordenacaoPokemons.setValue(OrdenacaoPokemon.NUMERO_CRESCENTE);
+        ordenacaoPokemons.setMaxWidth(Double.MAX_VALUE);
+        ordenacaoPokemons.setOnAction(evento -> atualizarListaPokemons());
+        pesquisaListaPokemons.setPromptText("Pesquisar por nome ou número");
+        pesquisaListaPokemons.textProperty()
+                .addListener((obs, anterior, busca) -> atualizarListaPokemons());
 
         campoBusca.setPromptText("Nome do Pokémon ou ID");
         Button botaoBuscar = new Button("Adicionar");
@@ -111,10 +135,15 @@ public class TelaPrincipal {
 
         Label tituloPokemons = new Label("Pokémon");
         tituloPokemons.getStyleClass().add("subtitulo");
+        Label tituloPesquisa = new Label("Pesquisar na lista:");
+        tituloPesquisa.getStyleClass().add("subtitulo");
+        Label tituloOrdenacao = new Label("Ordenar por:");
+        tituloOrdenacao.getStyleClass().add("subtitulo");
         Label tituloBusca = new Label("Buscar na PokéAPI:");
         tituloBusca.getStyleClass().add("subtitulo");
         VBox esquerda = new VBox(10,
-                tituloPokemons, listaPokemons,
+                tituloPokemons, tituloPesquisa, pesquisaListaPokemons,
+                tituloOrdenacao, ordenacaoPokemons, listaPokemons,
                 tituloBusca, campoBusca, botaoBuscar);
         esquerda.setPadding(new Insets(16));
         esquerda.setPrefWidth(260);
@@ -127,6 +156,7 @@ public class TelaPrincipal {
         imagem.setPreserveRatio(true);
         nomePokemon.getStyleClass().add("Titulo");
         mediaPokemon.getStyleClass().add("Estrelas");
+        tiposPokemon.setAlignment(Pos.CENTER_LEFT);
 
         // Mostra cada review como "★★★★☆  Elise: muito fofo!"
         listaReviews.setCellFactory(lista -> new javafx.scene.control.ListCell<>() {
@@ -161,7 +191,7 @@ public class TelaPrincipal {
                 .addListener((obs, antiga, selecionada) -> selecionarReview(selecionada));
 
         VBox direita = new VBox(10,
-                new HBox(20, imagem, new VBox(8, nomePokemon, mediaPokemon)),
+                new HBox(20, imagem, new VBox(8, nomePokemon, mediaPokemon, tiposPokemon)),
                 tituloReviews, listaReviews,
                 tituloEscreverReview, campoNota, campoComentario,
                 new HBox(10, botaoPublicar, botaoCancelarEdicao));
@@ -172,7 +202,17 @@ public class TelaPrincipal {
     // Ações
 
     private void atualizarListaPokemons() {
-        listaPokemons.getItems().setAll(app.getPokemonRepository().listarTodos());
+        Pokemon selecionado = listaPokemons.getSelectionModel().getSelectedItem();
+        List<Pokemon> pokemonsOrdenados = app.getPokemonService().ordenar(
+                app.getPokemonRepository().listarTodos(), ordenacaoPokemons.getValue());
+        List<Pokemon> pokemons = app.getPokemonService()
+                .buscarPorNomeOuId(pokemonsOrdenados, pesquisaListaPokemons.getText());
+        listaPokemons.getItems().setAll(pokemons);
+        if (selecionado != null && pokemons.contains(selecionado)) {
+            listaPokemons.getSelectionModel().select(selecionado);
+        } else if (selecionado != null) {
+            listaPokemons.getSelectionModel().clearSelection();
+        }
     }
 
     //Mostra imagem, nome, média e reviews do Pokémon escolhido
@@ -180,10 +220,16 @@ public class TelaPrincipal {
         pokemonSelecionado = pokemon;
         cancelarEdicao();
         if (pokemon == null) {
+            nomePokemon.setText("Escolha um Pokémon na lista");
+            imagem.setImage(null);
+            mediaPokemon.setText("");
+            tiposPokemon.getChildren().clear();
+            listaReviews.getItems().clear();
             return;
         }
 
         nomePokemon.setText(pokemon.getNome() + "  #" + pokemon.getId());
+        mostrarTipos(pokemon);
 
         if (pokemon.getFotos().isEmpty()) {
             imagem.setImage(null);
@@ -212,6 +258,21 @@ public class TelaPrincipal {
         }
     }
 
+    private void mostrarTipos(Pokemon pokemon) {
+        tiposPokemon.getChildren().clear();
+        for (Type tipo : pokemon.getTipagem()) {
+            Image iconeTipo = iconesTipos.computeIfAbsent(tipo, tipoPokemon ->
+                    new Image(app.getPokeApiService().getTypeIconUrl(tipoPokemon),
+                            72, 26, true, true, true));
+            ImageView icone = new ImageView(iconeTipo);
+            icone.setFitWidth(72);
+            icone.setFitHeight(26);
+            icone.setPreserveRatio(true);
+            Tooltip.install(icone, new Tooltip(tipo.name()));
+            tiposPokemon.getChildren().add(icone);
+        }
+    }
+
     //busca na PokéAPI pelo nome digitado e adiciona o Pokémon na lista
     private void buscarNaPokeApi() {
         String nome = campoBusca.getText().trim();
@@ -221,7 +282,7 @@ public class TelaPrincipal {
         try {
             PokemonDTO dto = app.getPokeApiService().buscarPokemon(nome);
 
-            Pokemon pokemon = new Pokemon(dto.nome(), dto.id(), "", 0, 0, 0, List.of());
+            Pokemon pokemon = new Pokemon(dto.nome(), dto.id(), "", 0, 0, 0, dto.tipos());
             pokemon.adicionarFoto(dto.spriteUrl());
             app.getPokemonRepository().salvar(pokemon);
 

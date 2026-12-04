@@ -115,6 +115,9 @@ public class UserService {
         Pokemon pokemon = pokemonRepository.buscarPorId(pokemonId)
                 .orElseThrow(() -> new PokemonInvalido("Pokémon não encontrado."));
 
+        if (user.getDreamTeam().stream().anyMatch(membro -> membro.getId() == pokemonId)) {
+            throw new IllegalArgumentException("Esse Pokémon já está no seu Dream Team.");
+        }
         if (user.getDreamTeam().size() >= MAX_DREAM_TEAM) {
             throw new DreamTeamCheio("O Dream Team já possui o limite de 6 Pokémons.");
         }

@@ -41,6 +41,17 @@ public class PokemonService {
                 .toList();
     }
 
+    public List<Pokemon> buscarPorNomeOuId(List<Pokemon> pokemons, String termo) {
+        if (termo == null || termo.isBlank()) {
+            return pokemons;
+        }
+        String busca = termo.trim().toLowerCase(java.util.Locale.ROOT);
+        return pokemons.stream()
+                .filter(pokemon -> pokemon.getNome().toLowerCase(java.util.Locale.ROOT).contains(busca)
+                        || String.valueOf(pokemon.getId()).contains(busca))
+                .toList();
+    }
+
     public List<Pokemon> filtrarPorGeracao(List<Pokemon> pokemons, int geracao) {
         return pokemons.stream()
                 .filter(p -> p.getGeracao() == geracao)
@@ -63,6 +74,17 @@ public class PokemonService {
             comparator = comparator.reversed();
         }
         pokemons.sort(comparator);
+    }
+
+    public List<Pokemon> ordenar(List<Pokemon> pokemons, OrdenacaoPokemon ordenacao) {
+        Comparator<Pokemon> comparator = switch (ordenacao) {
+            case NUMERO_CRESCENTE -> Comparator.comparingInt(Pokemon::getId);
+            case NUMERO_DECRESCENTE -> Comparator.comparingInt(Pokemon::getId).reversed();
+            case NOME_CRESCENTE -> Comparator.comparing(Pokemon::getNome, String.CASE_INSENSITIVE_ORDER);
+            case NOME_DECRESCENTE ->
+                    Comparator.comparing(Pokemon::getNome, String.CASE_INSENSITIVE_ORDER).reversed();
+        };
+        return pokemons.stream().sorted(comparator).toList();
     }
 
     // VALIDAÇÕES

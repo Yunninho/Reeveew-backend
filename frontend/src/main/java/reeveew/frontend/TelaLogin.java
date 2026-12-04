@@ -14,8 +14,6 @@ import reeveew.model.Usuario;
 
 /**
  * Tela de login.
- *  - "Entrar": confere e-mail e senha com o UserService.
- *  - "Criar conta": cria um usuário novo com nome, e-mail e senha.
  */
 public class TelaLogin {
 
@@ -24,7 +22,6 @@ public class TelaLogin {
 
     private final TextField campoEmail = new TextField();
     private final PasswordField campoSenha = new PasswordField(); // esconde o que é digitado
-    private final TextField campoNome = new TextField();
     private final Label mensagem = new Label();
 
     public TelaLogin(ReeveewApp app) {
@@ -41,25 +38,23 @@ public class TelaLogin {
 
         campoEmail.setPromptText("E-mail");
         campoSenha.setPromptText("Senha");
-        campoNome.setPromptText("Nome (só para criar conta)");
         campoEmail.setMaxWidth(300);
         campoSenha.setMaxWidth(300);
-        campoNome.setMaxWidth(300);
 
         Button botaoEntrar = new Button("Entrar");
         botaoEntrar.setDefaultButton(true); // apertar Enter também clica
         botaoEntrar.setOnAction(evento -> entrar());
 
-        Button botaoCriar = new Button("Criar conta");
-        botaoCriar.setOnAction(evento -> criarConta());
+        Button botaoCriarConta = new Button("Criar conta");
+        botaoCriarConta.setOnAction(evento -> app.mostrarRegistro());
         botaoEntrar.setPrefWidth(300);
-        botaoCriar.setPrefWidth(300);
+        botaoCriarConta.setPrefWidth(300);
 
         mensagem.getStyleClass().add("erro");
 
         raiz.getChildren().addAll(
-                logo, titulo, campoEmail, campoSenha, campoNome,
-                botaoEntrar, botaoCriar, mensagem);
+                logo, titulo, campoEmail, campoSenha,
+                botaoEntrar, botaoCriarConta, mensagem);
         raiz.setAlignment(Pos.CENTER);
     }
 
@@ -72,24 +67,6 @@ public class TelaLogin {
         } catch (CredenciaisInvalidas e) {
             mensagem.setText(e.getMessage());
         }
-    }
-
-    private void criarConta() {
-        String email = campoEmail.getText().trim();
-        String senha = campoSenha.getText();
-        String nome = campoNome.getText().trim();
-
-        if (!email.contains("@") || senha.isEmpty() || nome.isEmpty()) {
-            mensagem.setText("Para criar conta, preencha e-mail, senha e nome.");
-            return;
-        }
-        if (app.getUserRepository().buscarPorEmail(email).isPresent()) {
-            mensagem.setText("Já existe uma conta com esse e-mail.");
-            return;
-        }
-
-        Usuario novo = app.getUserRepository().salvar(new Usuario(nome, email, senha));
-        app.mostrarTelaPrincipal(novo);
     }
 
     public Parent getRaiz() {

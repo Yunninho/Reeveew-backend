@@ -73,6 +73,10 @@ public class ReeveewApp extends Application {
         mostrarTela(new TelaLogin(this).getRaiz());
     }
 
+    public void mostrarRegistro() {
+        mostrarTela(new TelaRegistro(this).getRaiz());
+    }
+
     public void mostrarTelaPrincipal(Usuario usuario) {
         mostrarTela(new TelaPrincipal(this, usuario).getRaiz());
     }

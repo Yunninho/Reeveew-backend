@@ -56,11 +56,7 @@ O programa demonstra o uso dos serviços e cria ou atualiza os arquivos da pasta
 
 ## Primeiro acesso
 
-Você pode entrar com uma conta já cadastrada ou criar uma nova pela tela de login:
-
-1. Informe e-mail e senha.
-2. Para criar uma conta, preencha também o nome.
-3. Clique em **Criar conta**.
+Na tela de login, informe e-mail e senha para entrar. Para criar uma conta, escolha **Criar conta** e preencha nome, e-mail e senha na tela de registro.
 
 Na tela principal:
 

@@ -13,7 +13,7 @@ repositories {
 }
 
 // Verifica qual o SO do usuário
-def javafxVersion = '21.0.5'
+def javafxVersion = '25.0.5'
 def os = System.getProperty('os.name').toLowerCase()
 def arch = System.getProperty('os.arch').toLowerCase()
 def isArm = arch.contains('aarch64') || arch.contains('arm')
@@ -36,8 +36,9 @@ dependencies {
 }
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_21
-    targetCompatibility = JavaVersion.VERSION_21
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
 }
 
 tasks.withType(JavaCompile).configureEach {

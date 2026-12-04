@@ -74,13 +74,13 @@ public class TelaPerfil {
         logo.setFitHeight(42);
         logo.setPreserveRatio(true);
 
-        Button voltar = new Button("Voltar");
-        voltar.setOnAction(evento -> app.mostrarTelaPrincipal(usuario));
+        Button tela_inicial = new Button("Tela Inicial");
+        tela_inicial.setOnAction(evento -> app.mostrarTelaPrincipal(usuario));
 
         Button sair = new Button("Sair");
         sair.setOnAction(evento -> app.mostrarLogin());
 
-        HBox topo = new HBox(16, titulo, espaco, voltar, sair, logo);
+        HBox topo = new HBox(16, titulo, espaco, tela_inicial, sair, logo);
         topo.setAlignment(Pos.CENTER_LEFT);
         topo.getStyleClass().add("topo");
         return topo;
@@ -251,10 +251,14 @@ public class TelaPerfil {
         try {
             PokemonDTO dto = app.getPokeApiService().buscarPokemon(termo);
             Pokemon pokemon = app.getPokemonRepository().buscarPorId(dto.id()).orElseGet(() -> {
-                Pokemon novo = new Pokemon(dto.nome(), dto.id(), "", 0, 0, 0, List.of());
+                Pokemon novo = new Pokemon(dto.nome(), dto.id(), "", 0, 0, 0, dto.tipos());
                 novo.adicionarFoto(dto.spriteUrl());
                 return app.getPokemonRepository().salvar(novo);
             });
+            if (pokemon.getTipagem().isEmpty() && !dto.tipos().isEmpty()) {
+                pokemon.getTipagem().addAll(dto.tipos());
+                app.getPokemonRepository().atualizar(pokemon);
+            }
             if (pokemon.getFotos().isEmpty()) {
                 pokemon.adicionarFoto(dto.spriteUrl());
                 app.getPokemonRepository().atualizar(pokemon);

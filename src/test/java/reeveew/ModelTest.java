@@ -6,6 +6,7 @@ import reeveew.model.Pokemon;
 import reeveew.model.Review;
 import reeveew.model.Type;
 import reeveew.model.Usuario;
+import reeveew.service.PokeApiService;
 
 import java.util.List;
 
@@ -34,6 +35,20 @@ class ModelTest {
 
         assertEquals("Pikachu", normal.getNome());
         assertEquals("Mr-Mime", hifen.getNome());
+    }
+
+    @Test
+    void converteTiposPokeApiEFormaUrlDosIcones() {
+        assertEquals(Type.ELETRICO, Type.fromPokeApiName("electric").orElseThrow());
+        assertEquals(Type.LUTADOR, Type.fromPokeApiName("fighting").orElseThrow());
+        assertTrue(Type.fromPokeApiName("unknown").isEmpty());
+        assertEquals(10, Type.FOGO.getPokeApiId());
+        assertEquals(11, Type.AGUA.getPokeApiId());
+
+        assertTrue(new PokeApiService().getTypeIconUrl(Type.FOGO)
+                .contains("/generation-v/black-white/10.png"));
+        assertTrue(new PokeApiService().getTypeIconUrl(Type.FADA)
+                .contains("/generation-vi/x-y/18.png"));
     }
 
     @Test

@@ -1,4 +1,7 @@
-# Reeveew
+<div align="center">
+  <img src="frontend/src/main/resources/reeveew/frontend/reeveew.png" alt="Logo do Reeveew" width="180">
+  <h1>Reeveew</h1>
+</div>
 
 O Reeveew é uma aplicação em Java para avaliar Pokémon. O projeto reúne um backend em Java com persistência local em arquivos JSON e uma interface gráfica desenvolvida com JavaFX.
 

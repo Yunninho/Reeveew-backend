@@ -37,6 +37,9 @@ class PokemonServiceTest {
 
         assertEquals(List.of(pikachu), pokemonService.filtrarPorTipo(pokemons, Type.ELETRICO));
         assertEquals(List.of(eevee), pokemonService.buscarPorNome(pokemons, "eve"));
+        assertEquals(List.of(pikachu), pokemonService.buscarPorNomeOuId(pokemons, "25"));
+        assertEquals(List.of(eevee), pokemonService.buscarPorNomeOuId(pokemons, "EEV"));
+        assertEquals(pokemons, pokemonService.buscarPorNomeOuId(pokemons, ""));
     }
 
     @Test

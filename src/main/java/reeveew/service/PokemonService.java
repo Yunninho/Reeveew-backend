@@ -41,6 +41,17 @@ public class PokemonService {
                 .toList();
     }
 
+    public List<Pokemon> buscarPorNomeOuId(List<Pokemon> pokemons, String termo) {
+        if (termo == null || termo.isBlank()) {
+            return pokemons;
+        }
+        String busca = termo.trim().toLowerCase(java.util.Locale.ROOT);
+        return pokemons.stream()
+                .filter(pokemon -> pokemon.getNome().toLowerCase(java.util.Locale.ROOT).contains(busca)
+                        || String.valueOf(pokemon.getId()).contains(busca))
+                .toList();
+    }
+
     public List<Pokemon> filtrarPorGeracao(List<Pokemon> pokemons, int geracao) {
         return pokemons.stream()
                 .filter(p -> p.getGeracao() == geracao)

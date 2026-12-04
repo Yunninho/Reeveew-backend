@@ -1,0 +1,778 @@
+[
+  {
+    "id": "d267db12-4be0-482d-949d-6b2adc3ec94c",
+    "nota": "PESSIMO",
+    "notaForca": null,
+    "notaDesign": null,
+    "notaCompetitivo": null,
+    "avaliacao": "Boboca",
+    "pokemon": {
+      "nome": "charizard",
+      "id": 6,
+      "fotos": [
+        "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png"
+      ],
+      "descricao": "",
+      "tamanho": 0,
+      "peso": 0,
+      "geracao": 0,
+      "tipagem": []
+    },
+    "autor": {
+      "nome": "Blastoise",
+      "email": "Blastoise@gmail.com",
+      "senha": "watergun",
+      "fotoPerfil": "data/profile-images/6641d04b-02e5-4a08-9fcc-86dae7e2583b.png",
+      "descricao": "",
+      "tituloTreinador": null,
+      "pokemonFavoritoId": null,
+      "dreamTeamIds": [
+        7,
+        8,
+        9
+      ]
+    },
+    "dataCriacao": "2026-12-03T21:51:00.967995728",
+    "dataUltimaEdicao": "2026-12-03T21:52:03.041872985"
+  },
+  {
+    "id": "5e3e82a4-e5d8-4f57-a711-9fca3266ef79",
+    "nota": "RUIM",
+    "notaForca": null,
+    "notaDesign": null,
+    "notaCompetitivo": null,
+    "avaliacao": "Irritante",
+    "pokemon": {
+      "nome": "charmander",
+      "id": 4,
+      "fotos": [
+        "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png"
+      ],
+      "descricao": "",
+      "tamanho": 0,
+      "peso": 0,
+      "geracao": 0,
+      "tipagem": []
+    },
+    "autor": {
+      "nome": "Blastoise",
+      "email": "Blastoise@gmail.com",
+      "senha": "watergun",
+      "fotoPerfil": "data/profile-images/6641d04b-02e5-4a08-9fcc-86dae7e2583b.png",
+      "descricao": "",
+      "tituloTreinador": null,
+      "pokemonFavoritoId": null,
+      "dreamTeamIds": [
+        7,
+        8,
+        9
+      ]
+    },
+    "dataCriacao": "2026-12-03T21:52:15.546520823",
+    "dataUltimaEdicao": null
+  },
+  {
+    "id": "40caa7ec-4349-4b9e-9961-0b18e13a1194",
+    "nota": "PESSIMO",
+    "notaForca": null,
+    "notaDesign": null,
+    "notaCompetitivo": null,
+    "avaliacao": "Estressadinho",
+    "pokemon": {
+      "nome": "charmeleon",
+      "id": 5,
+      "fotos": [
+        "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/5.png"
+      ],
+      "descricao": "",
+      "tamanho": 0,
+      "peso": 0,
+      "geracao": 0,
+      "tipagem": []
+    },
+    "autor": {
+      "nome": "Blastoise",
+      "email": "Blastoise@gmail.com",
+      "senha": "watergun",
+      "fotoPerfil": "data/profile-images/6641d04b-02e5-4a08-9fcc-86dae7e2583b.png",
+      "descricao": "",
+      "tituloTreinador": null,
+      "pokemonFavoritoId": null,
+      "dreamTeamIds": [
+        7,
+        8,
+        9
+      ]
+    },
+    "dataCriacao": "2026-12-03T21:52:22.642476327",
+    "dataUltimaEdicao": null
+  },
+  {
+    "id": "ea1e514c-3b6d-41ec-a12e-fb1f2f0eed40",
+    "nota": "EXCELENTE",
+    "notaForca": null,
+    "notaDesign": null,
+    "notaCompetitivo": null,
+    "avaliacao": "FOFINHOOO",
+    "pokemon": {
+      "nome": "squirtle",
+      "id": 7,
+      "fotos": [
+        "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png"
+      ],
+      "descricao": "",
+      "tamanho": 0,
+      "peso": 0,
+      "geracao": 0,
+      "tipagem": []
+    },
+    "autor": {
+      "nome": "Blastoise",
+      "email": "Blastoise@gmail.com",
+      "senha": "watergun",
+      "fotoPerfil": "data/profile-images/6641d04b-02e5-4a08-9fcc-86dae7e2583b.png",
+      "descricao": "",
+      "tituloTreinador": null,
+      "pokemonFavoritoId": null,
+      "dreamTeamIds": [
+        7,
+        8,
+        9
+      ]
+    },
+    "dataCriacao": "2026-12-03T21:52:49.123898479",
+    "dataUltimaEdicao": null
+  },
+  {
+    "id": "3aafd73d-b48b-4f68-92ef-fdc37f795d14",
+    "nota": "EXCELENTE",
+    "notaForca": null,
+    "notaDesign": null,
+    "notaCompetitivo": null,
+    "avaliacao": "LINDOOOOOOOO\n",
+    "pokemon": {
+      "nome": "wartortle",
+      "id": 8,
+      "fotos": [
+        "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/8.png"
+      ],
+      "descricao": "",
+      "tamanho": 0,
+      "peso": 0,
+      "geracao": 0,
+      "tipagem": []
+    },
+    "autor": {
+      "nome": "Blastoise",
+      "email": "Blastoise@gmail.com",
+      "senha": "watergun",
+      "fotoPerfil": "data/profile-images/6641d04b-02e5-4a08-9fcc-86dae7e2583b.png",
+      "descricao": "",
+      "tituloTreinador": null,
+      "pokemonFavoritoId": null,
+      "dreamTeamIds": [
+        7,
+        8,
+        9
+      ]
+    },
+    "dataCriacao": "2026-12-03T21:52:54.363605460",
+    "dataUltimaEdicao": null
+  },
+  {
+    "id": "f1ad0da8-3b0f-4f63-86e9-ef63bfcf89db",
+    "nota": "EXCELENTE",
+    "notaForca": null,
+    "notaDesign": null,
+    "notaCompetitivo": null,
+    "avaliacao": "MARAVILHOSO",
+    "pokemon": {
+      "nome": "blastoise",
+      "id": 9,
+      "fotos": [
+        "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/9.png"
+      ],
+      "descricao": "",
+      "tamanho": 0,
+      "peso": 0,
+      "geracao": 0,
+      "tipagem": []
+    },
+    "autor": {
+      "nome": "Blastoise",
+      "email": "Blastoise@gmail.com",
+      "senha": "watergun",
+      "fotoPerfil": "data/profile-images/6641d04b-02e5-4a08-9fcc-86dae7e2583b.png",
+      "descricao": "",
+      "tituloTreinador": null,
+      "pokemonFavoritoId": null,
+      "dreamTeamIds": [
+        7,
+        8,
+        9
+      ]
+    },
+    "dataCriacao": "2026-12-03T21:53:05.139771580",
+    "dataUltimaEdicao": null
+  },
+  {
+    "id": "003ff00f-79b3-41a2-ad4c-b4d1427ed20d",
+    "nota": "EXCELENTE",
+    "notaForca": null,
+    "notaDesign": null,
+    "notaCompetitivo": null,
+    "avaliacao": "Acho ele fofinho",
+    "pokemon": {
+      "nome": "charmander",
+      "id": 4,
+      "fotos": [
+        "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png"
+      ],
+      "descricao": "",
+      "tamanho": 0,
+      "peso": 0,
+      "geracao": 0,
+      "tipagem": []
+    },
+    "autor": {
+      "nome": "Mew",
+      "email": "Mew@gmail.com",
+      "senha": "mewmew",
+      "fotoPerfil": "",
+      "descricao": "",
+      "tituloTreinador": null,
+      "pokemonFavoritoId": null,
+      "dreamTeamIds": []
+    },
+    "dataCriacao": "2026-12-03T21:58:48.568256362",
+    "dataUltimaEdicao": null
+  },
+  {
+    "id": "5729b0f2-6698-4e02-ba4d-64666659d319",
+    "nota": "OK",
+    "notaForca": null,
+    "notaDesign": null,
+    "notaCompetitivo": null,
+    "avaliacao": "Ele me assusta um pouco...",
+    "pokemon": {
+      "nome": "charmeleon",
+      "id": 5,
+      "fotos": [
+        "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/5.png"
+      ],
+      "descricao": "",
+      "tamanho": 0,
+      "peso": 0,
+      "geracao": 0,
+      "tipagem": []
+    },
+    "autor": {
+      "nome": "Mew",
+      "email": "Mew@gmail.com",
+      "senha": "mewmew",
+      "fotoPerfil": "",
+      "descricao": "",
+      "tituloTreinador": null,
+      "pokemonFavoritoId": null,
+      "dreamTeamIds": []
+    },
+    "dataCriacao": "2026-12-03T21:59:02.848446394",
+    "dataUltimaEdicao": null
+  },
+  {
+    "id": "293cc578-601d-4c98-99f3-050f0e7ecd40",
+    "nota": "BOM",
+    "notaForca": null,
+    "notaDesign": null,
+    "notaCompetitivo": null,
+    "avaliacao": "Seria mais legal se ele fosse do tipo dragão",
+    "pokemon": {
+      "nome": "charizard",
+      "id": 6,
+      "fotos": [
+        "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png"
+      ],
+      "descricao": "",
+      "tamanho": 0,
+      "peso": 0,
+      "geracao": 0,
+      "tipagem": []
+    },
+    "autor": {
+      "nome": "Mew",
+      "email": "Mew@gmail.com",
+      "senha": "mewmew",
+      "fotoPerfil": "",
+      "descricao": "",
+      "tituloTreinador": null,
+      "pokemonFavoritoId": null,
+      "dreamTeamIds": []
+    },
+    "dataCriacao": "2026-12-03T21:59:14.656756001",
+    "dataUltimaEdicao": null
+  },
+  {
+    "id": "1744063b-530d-4ca1-a903-5f4540c469ac",
+    "nota": "RUIM",
+    "notaForca": null,
+    "notaDesign": null,
+    "notaCompetitivo": null,
+    "avaliacao": "Assustador.",
+    "pokemon": {
+      "nome": "blastoise",
+      "id": 9,
+      "fotos": [
+        "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/9.png"
+      ],
+      "descricao": "",
+      "tamanho": 0,
+      "peso": 0,
+      "geracao": 0,
+      "tipagem": []
+    },
+    "autor": {
+      "nome": "Eevee",
+      "email": "eevee@gmail.com",
+      "senha": "eeveelution",
+      "fotoPerfil": "",
+      "descricao": "",
+      "tituloTreinador": null,
+      "pokemonFavoritoId": null,
+      "dreamTeamIds": []
+    },
+    "dataCriacao": "2026-12-03T22:00:19.762794912",
+    "dataUltimaEdicao": null
+  },
+  {
+    "id": "c3c64756-dcac-4b78-baf3-712af66a6a13",
+    "nota": "BOM",
+    "notaForca": null,
+    "notaDesign": null,
+    "notaCompetitivo": null,
+    "avaliacao": "Muito irado.",
+    "pokemon": {
+      "nome": "wartortle",
+      "id": 8,
+      "fotos": [
+        "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/8.png"
+      ],
+      "descricao": "",
+      "tamanho": 0,
+      "peso": 0,
+      "geracao": 0,
+      "tipagem": []
+    },
+    "autor": {
+      "nome": "Eevee",
+      "email": "eevee@gmail.com",
+      "senha": "eeveelution",
+      "fotoPerfil": "",
+      "descricao": "",
+      "tituloTreinador": null,
+      "pokemonFavoritoId": null,
+      "dreamTeamIds": []
+    },
+    "dataCriacao": "2026-12-03T22:00:27.411180319",
+    "dataUltimaEdicao": null
+  },
+  {
+    "id": "5d52d5d6-3b37-42f3-a3cc-f5dbf91fd44b",
+    "nota": "OK",
+    "notaForca": null,
+    "notaDesign": null,
+    "notaCompetitivo": null,
+    "avaliacao": "Cara de tonto",
+    "pokemon": {
+      "nome": "squirtle",
+      "id": 7,
+      "fotos": [
+        "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png"
+      ],
+      "descricao": "",
+      "tamanho": 0,
+      "peso": 0,
+      "geracao": 0,
+      "tipagem": []
+    },
+    "autor": {
+      "nome": "Eevee",
+      "email": "eevee@gmail.com",
+      "senha": "eeveelution",
+      "fotoPerfil": "",
+      "descricao": "",
+      "tituloTreinador": null,
+      "pokemonFavoritoId": null,
+      "dreamTeamIds": []
+    },
+    "dataCriacao": "2026-12-03T22:00:37.147474759",
+    "dataUltimaEdicao": null
+  },
+  {
+    "id": "291cbae3-2c67-49df-a6c8-1dbc2a471380",
+    "nota": "EXCELENTE",
+    "notaForca": null,
+    "notaDesign": null,
+    "notaCompetitivo": null,
+    "avaliacao": "Muito fofo, acho ele injustiçado nos jogos, todo mundo só quer o Mewtwo",
+    "pokemon": {
+      "nome": "mew",
+      "id": 151,
+      "fotos": [
+        "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/151.png"
+      ],
+      "descricao": "",
+      "tamanho": 0,
+      "peso": 0,
+      "geracao": 0,
+      "tipagem": []
+    },
+    "autor": {
+      "nome": "Blastoise",
+      "email": "Blastoise@gmail.com",
+      "senha": "watergun",
+      "fotoPerfil": "data/profile-images/6641d04b-02e5-4a08-9fcc-86dae7e2583b.png",
+      "descricao": "",
+      "tituloTreinador": null,
+      "pokemonFavoritoId": null,
+      "dreamTeamIds": [
+        7,
+        8,
+        9
+      ]
+    },
+    "dataCriacao": "2026-12-03T22:04:50.812748788",
+    "dataUltimaEdicao": null
+  },
+  {
+    "id": "064aaee3-85b4-44be-8cd3-d281d4633427",
+    "nota": "EXCELENTE",
+    "notaForca": null,
+    "notaDesign": null,
+    "notaCompetitivo": null,
+    "avaliacao": "Esse aqui tem aura.",
+    "pokemon": {
+      "nome": "mewtwo",
+      "id": 150,
+      "fotos": [
+        "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/150.png"
+      ],
+      "descricao": "",
+      "tamanho": 0,
+      "peso": 0,
+      "geracao": 0,
+      "tipagem": []
+    },
+    "autor": {
+      "nome": "Blastoise",
+      "email": "Blastoise@gmail.com",
+      "senha": "watergun",
+      "fotoPerfil": "data/profile-images/6641d04b-02e5-4a08-9fcc-86dae7e2583b.png",
+      "descricao": "",
+      "tituloTreinador": null,
+      "pokemonFavoritoId": null,
+      "dreamTeamIds": [
+        7,
+        8,
+        9
+      ]
+    },
+    "dataCriacao": "2026-12-03T22:05:00.164753911",
+    "dataUltimaEdicao": null
+  },
+  {
+    "id": "fe99ac04-8eae-4969-8405-4ca21ad9dd46",
+    "nota": "OK",
+    "notaForca": null,
+    "notaDesign": null,
+    "notaCompetitivo": null,
+    "avaliacao": "Mainstream demais",
+    "pokemon": {
+      "nome": "pikachu",
+      "id": 25,
+      "fotos": [
+        "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png"
+      ],
+      "descricao": "",
+      "tamanho": 0,
+      "peso": 0,
+      "geracao": 0,
+      "tipagem": []
+    },
+    "autor": {
+      "nome": "Blastoise",
+      "email": "Blastoise@gmail.com",
+      "senha": "watergun",
+      "fotoPerfil": "data/profile-images/6641d04b-02e5-4a08-9fcc-86dae7e2583b.png",
+      "descricao": "",
+      "tituloTreinador": null,
+      "pokemonFavoritoId": null,
+      "dreamTeamIds": [
+        7,
+        8,
+        9
+      ]
+    },
+    "dataCriacao": "2026-12-03T22:05:08.277060730",
+    "dataUltimaEdicao": null
+  },
+  {
+    "id": "b02c5783-bb63-4a06-be76-9ab3587e1f09",
+    "nota": "RUIM",
+    "notaForca": null,
+    "notaDesign": null,
+    "notaCompetitivo": null,
+    "avaliacao": "Feio",
+    "pokemon": {
+      "nome": "raichu",
+      "id": 26,
+      "fotos": [
+        "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/26.png"
+      ],
+      "descricao": "",
+      "tamanho": 0,
+      "peso": 0,
+      "geracao": 0,
+      "tipagem": []
+    },
+    "autor": {
+      "nome": "Blastoise",
+      "email": "Blastoise@gmail.com",
+      "senha": "watergun",
+      "fotoPerfil": "data/profile-images/6641d04b-02e5-4a08-9fcc-86dae7e2583b.png",
+      "descricao": "",
+      "tituloTreinador": null,
+      "pokemonFavoritoId": null,
+      "dreamTeamIds": [
+        7,
+        8,
+        9
+      ]
+    },
+    "dataCriacao": "2026-12-03T22:05:13.221308411",
+    "dataUltimaEdicao": null
+  },
+  {
+    "id": "aff7aacc-964a-4699-b85b-a9f2a2eba3ff",
+    "nota": "EXCELENTE",
+    "notaForca": null,
+    "notaDesign": null,
+    "notaCompetitivo": null,
+    "avaliacao": "Aura d+",
+    "pokemon": {
+      "nome": "mewtwo",
+      "id": 150,
+      "fotos": [
+        "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/150.png"
+      ],
+      "descricao": "",
+      "tamanho": 0,
+      "peso": 0,
+      "geracao": 0,
+      "tipagem": []
+    },
+    "autor": {
+      "nome": "Eevee",
+      "email": "eevee@gmail.com",
+      "senha": "eeveelution",
+      "fotoPerfil": "",
+      "descricao": "",
+      "tituloTreinador": null,
+      "pokemonFavoritoId": null,
+      "dreamTeamIds": []
+    },
+    "dataCriacao": "2026-12-03T22:05:48.206879679",
+    "dataUltimaEdicao": null
+  },
+  {
+    "id": "e7acb582-ff64-4900-ae0e-d34b360725b5",
+    "nota": "BOM",
+    "notaForca": null,
+    "notaDesign": null,
+    "notaCompetitivo": null,
+    "avaliacao": "Muito gracinha o Mew",
+    "pokemon": {
+      "nome": "mew",
+      "id": 151,
+      "fotos": [
+        "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/151.png"
+      ],
+      "descricao": "",
+      "tamanho": 0,
+      "peso": 0,
+      "geracao": 0,
+      "tipagem": []
+    },
+    "autor": {
+      "nome": "Eevee",
+      "email": "eevee@gmail.com",
+      "senha": "eeveelution",
+      "fotoPerfil": "",
+      "descricao": "",
+      "tituloTreinador": null,
+      "pokemonFavoritoId": null,
+      "dreamTeamIds": []
+    },
+    "dataCriacao": "2026-12-03T22:06:12.959285105",
+    "dataUltimaEdicao": null
+  },
+  {
+    "id": "a21d8e1e-00a7-4f4a-a6cb-592c19084bc0",
+    "nota": "OK",
+    "notaForca": null,
+    "notaDesign": null,
+    "notaCompetitivo": null,
+    "avaliacao": "Acho ele meio cara de pamonha",
+    "pokemon": {
+      "nome": "raichu",
+      "id": 26,
+      "fotos": [
+        "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/26.png"
+      ],
+      "descricao": "",
+      "tamanho": 0,
+      "peso": 0,
+      "geracao": 0,
+      "tipagem": []
+    },
+    "autor": {
+      "nome": "Eevee",
+      "email": "eevee@gmail.com",
+      "senha": "eeveelution",
+      "fotoPerfil": "",
+      "descricao": "",
+      "tituloTreinador": null,
+      "pokemonFavoritoId": null,
+      "dreamTeamIds": []
+    },
+    "dataCriacao": "2026-12-03T22:06:39.312789345",
+    "dataUltimaEdicao": null
+  },
+  {
+    "id": "9251447b-535c-4d8e-8f63-dabd8dbf133c",
+    "nota": "EXCELENTE",
+    "notaForca": null,
+    "notaDesign": null,
+    "notaCompetitivo": null,
+    "avaliacao": "Como não gostar do pikachu",
+    "pokemon": {
+      "nome": "pikachu",
+      "id": 25,
+      "fotos": [
+        "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png"
+      ],
+      "descricao": "",
+      "tamanho": 0,
+      "peso": 0,
+      "geracao": 0,
+      "tipagem": []
+    },
+    "autor": {
+      "nome": "Eevee",
+      "email": "eevee@gmail.com",
+      "senha": "eeveelution",
+      "fotoPerfil": "",
+      "descricao": "",
+      "tituloTreinador": null,
+      "pokemonFavoritoId": null,
+      "dreamTeamIds": []
+    },
+    "dataCriacao": "2026-12-03T22:06:51.744789692",
+    "dataUltimaEdicao": null
+  },
+  {
+    "id": "22e33070-24f8-4268-8383-ec45d7b9d80b",
+    "nota": "EXCELENTE",
+    "notaForca": null,
+    "notaDesign": null,
+    "notaCompetitivo": null,
+    "avaliacao": "mdss literalmente eu",
+    "pokemon": {
+      "nome": "mew",
+      "id": 151,
+      "fotos": [
+        "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/151.png"
+      ],
+      "descricao": "",
+      "tamanho": 0,
+      "peso": 0,
+      "geracao": 0,
+      "tipagem": []
+    },
+    "autor": {
+      "nome": "Mew",
+      "email": "Mew@gmail.com",
+      "senha": "mewmew",
+      "fotoPerfil": "",
+      "descricao": "",
+      "tituloTreinador": null,
+      "pokemonFavoritoId": null,
+      "dreamTeamIds": []
+    },
+    "dataCriacao": "2026-12-03T22:07:38.642352410",
+    "dataUltimaEdicao": null
+  },
+  {
+    "id": "5946d579-b1b7-4f0c-b810-b53de5292a67",
+    "nota": "RUIM",
+    "notaForca": null,
+    "notaDesign": null,
+    "notaCompetitivo": null,
+    "avaliacao": "Acho ele paia",
+    "pokemon": {
+      "nome": "mewtwo",
+      "id": 150,
+      "fotos": [
+        "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/150.png"
+      ],
+      "descricao": "",
+      "tamanho": 0,
+      "peso": 0,
+      "geracao": 0,
+      "tipagem": []
+    },
+    "autor": {
+      "nome": "Mew",
+      "email": "Mew@gmail.com",
+      "senha": "mewmew",
+      "fotoPerfil": "",
+      "descricao": "",
+      "tituloTreinador": null,
+      "pokemonFavoritoId": null,
+      "dreamTeamIds": []
+    },
+    "dataCriacao": "2026-12-03T22:07:48.722574680",
+    "dataUltimaEdicao": null
+  },
+  {
+    "id": "a4ec8f63-e552-4094-88f7-dfce1b6fddfa",
+    "nota": "EXCELENTE",
+    "notaForca": null,
+    "notaDesign": null,
+    "notaCompetitivo": null,
+    "avaliacao": "Melhor pokémon de todos",
+    "pokemon": {
+      "nome": "eevee",
+      "id": 133,
+      "fotos": [
+        "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png"
+      ],
+      "descricao": "",
+      "tamanho": 0,
+      "peso": 0,
+      "geracao": 0,
+      "tipagem": []
+    },
+    "autor": {
+      "nome": "Mew",
+      "email": "Mew@gmail.com",
+      "senha": "mewmew",
+      "fotoPerfil": "",
+      "descricao": "",
+      "tituloTreinador": null,
+      "pokemonFavoritoId": null,
+      "dreamTeamIds": []
+    },
+    "dataCriacao": "2026-12-03T22:08:52.148878246",
+    "dataUltimaEdicao": null
+  }
+]

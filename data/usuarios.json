@@ -1,0 +1,36 @@
+[
+  {
+    "nome": "Blastoise",
+    "email": "Blastoise@gmail.com",
+    "senha": "watergun",
+    "fotoPerfil": "data/profile-images/6641d04b-02e5-4a08-9fcc-86dae7e2583b.png",
+    "descricao": "",
+    "tituloTreinador": null,
+    "pokemonFavoritoId": null,
+    "dreamTeamIds": [
+      7,
+      8,
+      9
+    ]
+  },
+  {
+    "nome": "Mew",
+    "email": "Mew@gmail.com",
+    "senha": "mewmew",
+    "fotoPerfil": "",
+    "descricao": "",
+    "tituloTreinador": null,
+    "pokemonFavoritoId": null,
+    "dreamTeamIds": []
+  },
+  {
+    "nome": "Eevee",
+    "email": "eevee@gmail.com",
+    "senha": "eeveelution",
+    "fotoPerfil": "",
+    "descricao": "",
+    "tituloTreinador": null,
+    "pokemonFavoritoId": null,
+    "dreamTeamIds": []
+  }
+]

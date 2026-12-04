@@ -102,6 +102,13 @@ src/test/java/reeveew/
 ├── PokemonServiceTest.java
 └── ReviewAndUserServiceTest.java
 ```
+## Mudanças
+
+O projeto passou por algumas mudanças em relação ao planejamento inicial.
+
+- Transformamos o Reeveew em um aplicativo ao invés de um site pois percebemos que criar um site saía um pouco do escopo de tempo e complexidade do que esperávamos do projeto; criar um aplicativo mostrou-se mais fácil e prático, e funcionalmente o resultado final foi o mesmo.
+
+- No diagrama UML, condensamos vários métodos nas classes `Pokemon`, `Review` e `Usuario`. Percebemos que seria mais organizado delegar parte desses métodos para outras classes, mais especificamente às categorias `service` e `persistence` para suas respectivas finalidades.
 
 ## Arquitetura
 

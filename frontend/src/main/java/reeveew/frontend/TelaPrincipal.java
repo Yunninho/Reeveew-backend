@@ -109,9 +109,13 @@ public class TelaPrincipal {
         Button botaoBuscar = new Button("Adicionar");
         botaoBuscar.setOnAction(evento -> buscarNaPokeApi());
 
+        Label tituloPokemons = new Label("Pokémon");
+        tituloPokemons.getStyleClass().add("subtitulo");
+        Label tituloBusca = new Label("Buscar na PokéAPI:");
+        tituloBusca.getStyleClass().add("subtitulo");
         VBox esquerda = new VBox(10,
-                new Label("Pokémon"), listaPokemons,
-                new Label("Buscar na PokéAPI:"), campoBusca, botaoBuscar);
+                tituloPokemons, listaPokemons,
+                tituloBusca, campoBusca, botaoBuscar);
         esquerda.setPadding(new Insets(16));
         esquerda.setPrefWidth(260);
         return esquerda;
@@ -138,6 +142,10 @@ public class TelaPrincipal {
             }
         });
         listaReviews.setPlaceholder(new Label("Nenhuma review ainda."));
+        Label tituloReviews = new Label("Reviews");
+        tituloReviews.getStyleClass().add("subtitulo");
+        Label tituloEscreverReview = new Label("Escrever review");
+        tituloEscreverReview.getStyleClass().add("subtitulo");
 
         campoNota.getItems().addAll(Nota.values()); // PESSIMO, RUIM, OK, BOM, EXCELENTE
         campoNota.setPromptText("Nota");
@@ -154,8 +162,8 @@ public class TelaPrincipal {
 
         VBox direita = new VBox(10,
                 new HBox(20, imagem, new VBox(8, nomePokemon, mediaPokemon)),
-                new Label("Reviews"), listaReviews,
-                new Label("Escrever review"), campoNota, campoComentario,
+                tituloReviews, listaReviews,
+                tituloEscreverReview, campoNota, campoComentario,
                 new HBox(10, botaoPublicar, botaoCancelarEdicao));
         direita.setPadding(new Insets(16));
         return direita;

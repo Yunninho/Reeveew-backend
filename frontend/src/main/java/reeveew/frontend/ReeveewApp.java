@@ -1,6 +1,7 @@
 package reeveew.frontend;
 
 import javafx.application.Application;
+import javafx.scene.text.Font;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -12,6 +13,9 @@ import reeveew.repository.UserRepository;
 import reeveew.service.PokeApiService;
 import reeveew.service.ReviewService;
 import reeveew.service.UserService;
+
+import java.io.IOException;
+import java.io.InputStream;
 
 /**
  * Classe principal da interface.
@@ -38,6 +42,8 @@ public class ReeveewApp extends Application {
 
     @Override
     public void start(Stage stage) {
+        carregarFonte("/Inter/Inter-VariableFont_opsz,wght.ttf");
+        carregarFonte("/Plus_Jakarta_Sans/static/PlusJakartaSans-Bold.ttf");
         janela = stage;
 
         userRepository = new UserRepository();
@@ -51,6 +57,16 @@ public class ReeveewApp extends Application {
         janela.setTitle("Reeveew");
         mostrarLogin();
         janela.show();
+    }
+
+    private void carregarFonte(String caminho) {
+        try (InputStream fonte = getClass().getResourceAsStream(caminho)) {
+            if (fonte == null || Font.loadFont(fonte, 14) == null) {
+                throw new IllegalStateException("Não foi possível carregar a fonte: " + caminho);
+            }
+        } catch (IOException e) {
+            throw new IllegalStateException("Erro ao carregar a fonte: " + caminho, e);
+        }
     }
 
     public void mostrarLogin() {

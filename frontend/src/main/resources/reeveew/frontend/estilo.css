@@ -7,14 +7,22 @@
     -fx-accent: #e5484d;               /* item selecionado */
     -fx-focus-color: #e5484d;
     -fx-font-size: 14px;
+    -fx-font-family: "Inter";
 }
 
 .label {
     -fx-text-fill: #e8edf3;
 }
 
-.titulo {
+.titulo, .Titulo {
+    -fx-font-family: "Plus Jakarta Sans";
     -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.subtitulo {
+    -fx-font-family: "Inter";
+    -fx-font-size: 18px;
     -fx-font-weight: bold;
 }
 
@@ -26,6 +34,11 @@
 
 .estrelas {
     -fx-text-fill: #f5b83d;
+    -fx-font-size: 16px;
+}
+
+.Estrelas {
+    -fx-font-family: "Inter";
     -fx-font-size: 16px;
 }
 
@@ -41,6 +54,7 @@
 .button {
     -fx-background-color: #e5484d;
     -fx-text-fill: white;
+    -fx-font-family: "Inter";
     -fx-font-weight: bold;
     -fx-background-radius: 6;
     -fx-cursor: hand;

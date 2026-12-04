@@ -62,6 +62,8 @@ public class TelaPerfil {
         Label nome = new Label(usuario.getNome());
         nome.getStyleClass().add("titulo");
         Label email = new Label(usuario.getEmail());
+        Label tituloReviews = new Label("Minhas reviews");
+        tituloReviews.getStyleClass().add("subtitulo");
 
         listaReviews.setCellFactory(lista -> new javafx.scene.control.ListCell<>() {
             @Override
@@ -87,7 +89,7 @@ public class TelaPerfil {
         VBox conteudo = new VBox(12,
                 nome,
                 email,
-                new Label("Minhas reviews"),
+                tituloReviews,
                 listaReviews,
                 excluir);
         conteudo.setPadding(new Insets(24));

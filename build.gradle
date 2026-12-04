@@ -19,8 +19,9 @@ test {
     useJUnitPlatform()
 }
 java {
-    sourceCompatibility = JavaVersion.VERSION_21
-    targetCompatibility = JavaVersion.VERSION_21
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
 }
 
 application {
@@ -30,6 +31,11 @@ application {
 
 run {
     standardInput = System.in
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+}
+
+tasks.withType(Test).configureEach {
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
 }
 
 tasks.withType(JavaCompile).configureEach {

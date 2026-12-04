@@ -19,9 +19,9 @@ O Reeveew é uma aplicação em Java para avaliar Pokémon. O projeto reúne um 
 
 ## Tecnologias
 
-- Java 21
+- Java 25 (provisionado automaticamente pelo Gradle quando necessário)
 - Gradle
-- JavaFX 21
+- JavaFX 25
 - Jackson
 - Gson
 - JUnit 5
@@ -32,7 +32,7 @@ Execute os comandos na pasta raiz do projeto, onde está o arquivo `gradlew`.
 
 ### Pré-requisitos
 
-- Java 21 ou superior.
+- O Gradle Wrapper incluído baixa a distribuição do Gradle e provisiona o JDK 25 automaticamente quando necessário.
 - Conexão com a internet para buscar Pokémon na PokéAPI.
 - Ambiente gráfico para abrir a interface JavaFX.
 
